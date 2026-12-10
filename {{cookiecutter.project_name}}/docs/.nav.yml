@@ -1,0 +1,16 @@
+# Site navigation: https://lukasgeiter.github.io/mkdocs-awesome-nav/
+# Pages added to the Diátaxis folders appear automatically; empty folders are hidden.
+nav:
+  - Home: index.md
+  - README: readme.md
+  - glob: tutorials
+    ignore_no_matches: true
+  - glob: how-to
+    ignore_no_matches: true
+  - glob: explanation
+    ignore_no_matches: true
+  - Reference:
+      - glob: "reference/*.md"
+        ignore_no_matches: true
+  - API reference: reference/api/index.md
+  - Changelog: https://github.com/{{cookiecutter.github_organization}}/{{cookiecutter.project_name}}/releases

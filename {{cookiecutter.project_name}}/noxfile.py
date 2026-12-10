@@ -283,9 +283,7 @@ def xdoctest(session: Session) -> None:
 @session(name="docs-build", python=python_versions[0])
 def docs_build(session: Session) -> None:
     """Build the documentation."""
-    args = session.posargs or ["docs", "docs/_build"]
-    if not session.posargs and "FORCE_COLOR" in os.environ:
-        args.insert(0, "--color")
+    args = session.posargs or ["--clean", "--strict"]
 
 {% if cookiecutter.dependency_manager_tool == "poetry" %}
     session.install(".")
@@ -294,17 +292,17 @@ def docs_build(session: Session) -> None:
     install_with_uv(session, only_groups=["doc"])
 {% endif %}
 
-    build_dir = Path("docs", "_build")
+    build_dir = Path("site")
     if build_dir.exists():
         shutil.rmtree(build_dir)
 
-    session.run("sphinx-build", *args)
+    session.run("zensical", "build", *args)
 
 
 @session(python=python_versions[0])
 def docs(session: Session) -> None:
     """Build and serve the documentation with live reloading on file changes."""
-    args = session.posargs or ["--open-browser", "docs", "docs/_build"]
+    args = session.posargs or ["--open"]
 {% if cookiecutter.dependency_manager_tool == "poetry" %}
     session.install(".")
     install_poetry_groups(session, "doc")
@@ -312,8 +310,4 @@ def docs(session: Session) -> None:
     install_with_uv(session, only_groups=["doc"])
 {% endif %}
 
-    build_dir = Path("docs", "_build")
-    if build_dir.exists():
-        shutil.rmtree(build_dir)
-
-    session.run("sphinx-autobuild", *args)
+    session.run("zensical", "serve", *args)
