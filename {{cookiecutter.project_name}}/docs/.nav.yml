@@ -2,7 +2,6 @@
 # Pages added to the Diátaxis folders appear automatically; empty folders are hidden.
 nav:
   - Home: index.md
-  - README: readme.md
   - glob: tutorials
     ignore_no_matches: true
   - glob: how-to

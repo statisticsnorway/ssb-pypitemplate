@@ -23,6 +23,8 @@
 [pre-commit]: https://github.com/pre-commit/pre-commit
 [black]: https://github.com/psf/black
 [poetry]: https://python-poetry.org/
+[zensical]: https://zensical.org/
+[diátaxis]: https://diataxis.fr/
 
 ## Features
 
@@ -43,6 +45,30 @@ pip install {{cookiecutter.project_name}}
 ## Usage
 
 Please see the [Reference Guide] for details.
+
+## Documentation
+
+The [documentation] is built with [Zensical] and organised after the [Diátaxis] framework,
+which divides content into four kinds, each serving a different need:
+
+| Section           | Use it when you want to…                   | Folder              |
+| ----------------- | ------------------------------------------ | ------------------- |
+| **Tutorials**     | learn by following a guided lesson         | `docs/tutorials/`   |
+| **How-to guides** | solve a specific problem or task           | `docs/how-to/`      |
+| **Explanation**   | understand background, concepts and design | `docs/explanation/` |
+| **Reference**     | look up precise technical facts            | `docs/reference/`   |
+
+The [Reference Guide] is generated from the docstrings in the source code.
+
+Add a Markdown file to the matching folder under `docs/` and it appears in the navigation automatically.
+The navigation order is defined in `docs/.nav.yml`.
+This README is also the home page of the documentation site.
+
+To preview the documentation locally with live reloading:
+
+```console
+nox -s docs
+```
 
 ## Contributing
 
