@@ -5,6 +5,7 @@ site_url = "https://{{cookiecutter.github_organization}}.github.io/{{cookiecutte
 repo_url = "https://github.com/{{cookiecutter.github_organization}}/{{cookiecutter.project_name}}"
 copyright = "Copyright &copy; {{cookiecutter.copyright_year}} {{cookiecutter.copyright_owner}}"
 docs_dir = "docs"
+extra_css = ["assets/extra.css"]
 
 [project.theme]
 language = "en"
