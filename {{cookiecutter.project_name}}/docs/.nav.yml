@@ -13,3 +13,6 @@ nav:
         ignore_no_matches: true
   - API reference: reference/api/index.md
   - Changelog: https://github.com/{{cookiecutter.github_organization}}/{{cookiecutter.project_name}}/releases
+  - glob: adr
+    ignore_no_matches: true
+    ignore: "adr-template.md"
