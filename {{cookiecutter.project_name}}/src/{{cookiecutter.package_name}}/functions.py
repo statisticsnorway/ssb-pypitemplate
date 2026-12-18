@@ -1,7 +1,8 @@
 """A collection of useful functions.
 
-The template and this example uses Google style docstrings as described at:
-https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings
+The template and this example uses Google style docstrings as described at these sources:
+- https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html
+- https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings
 
 """
 
