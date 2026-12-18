@@ -13,4 +13,3 @@ and the example entries once you add real ones.
 : One or two sentences saying what it means in this project.
   _Avoid_: other names that are used for it but shouldn't be.
 -->
-
