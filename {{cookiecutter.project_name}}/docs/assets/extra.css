@@ -1,0 +1,227 @@
+/*
+ * Default theme for the documentation site: a green and dark-teal palette,
+ * Roboto Condensed Bold for headings and Open Sans for body text.
+ * Colour pairs meet WCAG 2.0 AA contrast.
+ *
+ * Optional: edit or empty this file to customise or remove the styling.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;1,400&family=Roboto+Condensed:wght@700&display=swap");
+
+:root {
+  /* Primary palette */
+  --color-green-1: #e3f1e6;
+  --color-green-2: #90cc93;
+  --color-green-3: #1a9d49;
+  --color-green-4: #00824d;
+  --color-green-5: #075745;
+  --color-dark-1: #e7ecec;
+  --color-dark-5: #274247;
+  --color-white: #ffffff;
+  /* Secondary palette (used sparingly) */
+  --color-blue-1: #dcf1fc;
+  --color-blue-4: #006cb6;
+  --color-yellow-1: #f3ebc6;
+  --color-yellow-5: #9a7b1c;
+  --color-red-1: #ffddca;
+  --color-red-4: #c4351c;
+
+  --heading-font: "Roboto Condensed", "Arial Narrow", sans-serif;
+  --md-text-font: "Open Sans";
+}
+
+/* Light scheme: `:root > *` outranks the theme's built-in palette rules. */
+:root > * {
+  --md-primary-fg-color: var(--color-green-4);
+  --md-primary-fg-color--light: var(--color-green-3);
+  --md-primary-fg-color--dark: var(--color-green-5);
+  --md-primary-bg-color: var(--color-white);
+  --md-accent-fg-color: var(--color-green-4);
+  --md-accent-fg-color--transparent: rgba(0, 130, 77, 0.1);
+  --md-accent-bg-color: var(--color-white);
+  --md-default-fg-color: var(--color-dark-5);
+  --md-default-fg-color--light: rgba(39, 66, 71, 0.75);
+  --md-default-fg-color--lighter: rgba(39, 66, 71, 0.4);
+  --md-default-fg-color--lightest: rgba(39, 66, 71, 0.1);
+  --md-typeset-color: var(--color-dark-5);
+  --md-typeset-a-color: var(--color-green-4);
+  --md-typeset-mark-color: var(--color-yellow-1);
+  --md-code-bg-color: var(--color-dark-1);
+  --md-code-fg-color: var(--color-dark-5);
+  --md-footer-bg-color: var(--color-dark-5);
+  --md-footer-bg-color--dark: #1d3236;
+  --md-footer-fg-color: var(--color-white);
+}
+
+/* Dark scheme: dark teal background with light green accents. */
+:root > [data-md-color-scheme="slate"] {
+  --md-default-bg-color: #1d3236;
+  --md-default-bg-color--light: rgba(29, 50, 54, 0.75);
+  --md-default-fg-color: var(--color-dark-1);
+  --md-default-fg-color--light: rgba(231, 236, 236, 0.75);
+  --md-default-fg-color--lighter: rgba(231, 236, 236, 0.4);
+  --md-default-fg-color--lightest: rgba(231, 236, 236, 0.12);
+  --md-primary-fg-color: var(--color-green-2);
+  --md-accent-fg-color: var(--color-green-2);
+  --md-accent-fg-color--transparent: rgba(144, 204, 147, 0.12);
+  --md-typeset-color: var(--color-dark-1);
+  --md-typeset-a-color: var(--color-green-2);
+  --md-typeset-mark-color: rgba(210, 188, 42, 0.3);
+  --md-code-bg-color: var(--color-dark-5);
+  --md-code-fg-color: var(--color-dark-1);
+}
+
+/* Typography: body text 16px with 1.75 line height, no letter spacing. */
+.md-typeset {
+  font-size: 0.8rem;
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-header__title {
+  font-family: var(--heading-font);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.md-typeset h1 {
+  color: var(--md-default-fg-color);
+}
+
+/* Subheadings use Open Sans Bold. */
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+  font-family: var(--md-text-font-family);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.md-typeset a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.md-typeset a:hover,
+.md-typeset a:focus {
+  color: var(--md-accent-fg-color);
+  text-decoration-thickness: 2px;
+}
+
+.md-typeset .headerlink,
+.md-typeset .md-button {
+  text-decoration: none;
+}
+
+.md-typeset .md-button {
+  border-radius: 0;
+}
+
+.md-typeset .md-button--primary {
+  background-color: var(--color-green-4);
+  border-color: var(--color-green-4);
+  color: var(--color-white);
+}
+
+.md-typeset .md-button--primary:hover,
+.md-typeset .md-button--primary:focus {
+  background-color: var(--color-green-5);
+  border-color: var(--color-green-5);
+  color: var(--color-white);
+}
+
+/* Navigation: green marks the active page. */
+.md-nav__item .md-nav__link--active,
+.md-nav__item .md-nav__link--active code {
+  color: var(--md-accent-fg-color);
+  font-weight: 700;
+}
+
+/* Tables: light grey-green header row. */
+.md-typeset table:not([class]) th {
+  background-color: var(--color-dark-1);
+  color: var(--color-dark-5);
+}
+
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) th {
+  background-color: var(--color-dark-5);
+  color: var(--color-dark-1);
+}
+
+/* Admonitions mapped to the palette. */
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: 0;
+}
+
+.md-typeset .admonition.note,
+.md-typeset details.note,
+.md-typeset .admonition.tip,
+.md-typeset details.tip {
+  border-color: var(--color-green-4);
+}
+
+.md-typeset .note > .admonition-title,
+.md-typeset .note > summary,
+.md-typeset .tip > .admonition-title,
+.md-typeset .tip > summary {
+  background-color: var(--color-green-1);
+  color: var(--color-dark-5);
+}
+
+.md-typeset .note > .admonition-title::before,
+.md-typeset .note > summary::before,
+.md-typeset .tip > .admonition-title::before,
+.md-typeset .tip > summary::before {
+  background-color: var(--color-green-4);
+}
+
+.md-typeset .admonition.info,
+.md-typeset details.info {
+  border-color: var(--color-blue-4);
+}
+
+.md-typeset .info > .admonition-title,
+.md-typeset .info > summary {
+  background-color: var(--color-blue-1);
+  color: var(--color-dark-5);
+}
+
+.md-typeset .info > .admonition-title::before,
+.md-typeset .info > summary::before {
+  background-color: var(--color-blue-4);
+}
+
+.md-typeset .admonition.warning,
+.md-typeset details.warning {
+  border-color: var(--color-yellow-5);
+}
+
+.md-typeset .warning > .admonition-title,
+.md-typeset .warning > summary {
+  background-color: var(--color-yellow-1);
+  color: var(--color-dark-5);
+}
+
+.md-typeset .warning > .admonition-title::before,
+.md-typeset .warning > summary::before {
+  background-color: var(--color-yellow-5);
+}
+
+.md-typeset .admonition.danger,
+.md-typeset details.danger {
+  border-color: var(--color-red-4);
+}
+
+.md-typeset .danger > .admonition-title,
+.md-typeset .danger > summary {
+  background-color: var(--color-red-1);
+  color: var(--color-dark-5);
+}
+
+.md-typeset .danger > .admonition-title::before,
+.md-typeset .danger > summary::before {
+  background-color: var(--color-red-4);
+}

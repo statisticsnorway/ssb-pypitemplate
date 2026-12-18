@@ -1,7 +1,5 @@
 # License
 
-```{literalinclude} ../LICENSE
----
-language: none
----
+```text
+--8<-- "LICENSE"
 ```

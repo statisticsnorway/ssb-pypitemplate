@@ -119,8 +119,8 @@ venv.bak/
 # Rope project settings
 .ropeproject
 
-# mkdocs documentation
-/site
+# zensical documentation
+/.generated/
 
 # mypy
 .mypy_cache/
@@ -172,6 +172,5 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Other
-/docs/_build/
 *.rej
 *.orig

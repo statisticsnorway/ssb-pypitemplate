@@ -1,9 +1,3 @@
----
-myst:
-  substitutions:
-    SPT: "*SSB PyPI Template*"
----
-
 # User Guide
 
 This is the user guide
@@ -12,14 +6,14 @@ a Python template based on the [Hypermodern Python] article series.
 It is a fork of [Hypermodern Python Cookiecutter] and adopted for use in
 [Statistics Norway].
 
-If you're in a hurry, check out the [quickstart guide](quickstart)
-and the [tutorials](tutorials).
+If you're in a hurry, check out the [quickstart guide](quickstart.md)
+and the [tutorials](#tutorials).
 
 ## Introduction
 
 ### About this project
 
-The {{ SPT }} is a general-purpose template for Python libraries and applications,
+The _SSB PyPI Template_ is a general-purpose template for Python libraries and applications,
 released under the [MIT license]
 and hosted on [GitHub][hypermodern python cookiecutter].
 
@@ -43,47 +37,37 @@ The project template is centered around the following tools:
 - [Nox] for automation of checks and other development tasks
 - [GitHub Actions] for continuous integration and delivery
 
-(features)=
-
-### Features
+### Features {#features}
 
 Here is a detailed list of features for this Python template:
 
-```{eval-rst}
-.. include:: ../README.md
-   :parser: myst_parser.sphinx_
-   :start-after: <!-- features-begin -->
-   :end-before: <!-- features-end -->
-
-```
+--8<-- "README.md:features"
 
 ### Version policy
 
-The {{ SPT }} uses [Calendar Versioning] with a `YYYY.MM.DD` versioning scheme.
+The _SSB PyPI Template_ uses [Calendar Versioning] with a `YYYY.MM.DD` versioning scheme.
 
 The current stable release is [2026.11.11].
 
-(installation)=
-
-## Installation
+## Installation {#installation}
 
 ### System requirements
 
 You need a recent Windows, Linux, Unix, or Mac system with [git] installed.
 
-:::{note}
-When working with this template on Windows,
-configure your text editor or IDE
-to use only [UNIX-style line endings] (line feeds).
+!!! note
 
-The project template contains a [.gitattributes] file
-which enables end-of-line normalization for your entire working tree.
-Additionally, the [Prettier] code formatter converts line endings to line feeds.
-Windows-style line endings (`CRLF`) should therefore never make it into your Git repository.
+    When working with this template on Windows,
+    configure your text editor or IDE
+    to use only [UNIX-style line endings] (line feeds).
 
-Nonetheless, configuring your editor for line feeds is recommended
-to avoid complaints from the [pre-commit] hook for Prettier.
-:::
+    The project template contains a [.gitattributes] file
+    which enables end-of-line normalization for your entire working tree.
+    Additionally, the [Prettier] code formatter converts line endings to line feeds.
+    Windows-style line endings (`CRLF`) should therefore never make it into your Git repository.
+
+    Nonetheless, configuring your editor for line feeds is recommended
+    to avoid complaints from the [pre-commit] hook for Prettier.
 
 ### Getting Python (Windows)
 
@@ -147,7 +131,7 @@ pyenv install 3.13.12
 pyenv install 3.14.3
 ```
 
-After creating your project (see [below](creating-a-project)),
+After creating your project (see [below](#creating-a-project)),
 you can make these Python versions accessible in the project directory,
 using the following command:
 
@@ -161,14 +145,14 @@ For example, use `python3.12` to invoke Python 3.12.
 
 ### Requirements
 
-:::{note}
-It is recommended to use [pipx] to install Python tools
-which are not specific to a single project.
-Please refer to the official documentation
-for detailed installation and usage instructions.
-If you decide to skip `pipx` installation,
-use [pip install] with the `--user` option instead.
-:::
+!!! note
+
+    It is recommended to use [pipx] to install Python tools
+    which are not specific to a single project.
+    Please refer to the official documentation
+    for detailed installation and usage instructions.
+    If you decide to skip `pipx` installation,
+    use [pip install] with the `--user` option instead.
 
 You need four tools to use this template:
 
@@ -213,9 +197,7 @@ pipx upgrade uv
 
 ## Project creation
 
-(creating-a-project)=
-
-### Creating a project
+### Creating a project {#creating-a-project}
 
 Create a project from this template
 by pointing Cruft to its [GitHub repository][ssb pypi template].
@@ -234,63 +216,30 @@ using a subdirectory with the same name as your project.
 
 Here is a complete list of the project variables defined by this template:
 
-:::{list-table} Project variables
-:header-rows: 1
-:widths: auto
+**Project variables**
 
-- - Variable
-  - Description
-  - Example
-- - `project_name`
-  - Project name on PyPI and GitHub repo name
-  - `ssb-library`
-- - `package_name`
-  - Import name of the package
-  - `ssb_library`
-- - `friendly_name`
-  - Friendly project name
-  - `SSB Library`
-- - `copyright_owner`
-  - Copyright owner
-  - `Statistics Norway`
-- - `copyright_year`
-  - The project copyright year
-  - `2023`
-- - `author`
-  - Name of the contact person
-  - `Ola Nordmann`
-- - `email`
-  - E-mail address of the contact person
-  - `ola.nordmann@ssb.no`
-- - `github_organization`
-  - GitHub organization or GitHub username of the author
-  - `statisticsnorway`
-- - `version`
-  - Initial project version
-  - `0.0.0`
-- - `license`
-  - The project license
-  - `MIT`
-- - `development_status`
-  - Development status of the project
-  - `Development Status :: 4 - Beta`
-- - `code_quality_level`
-  - Requirements for code quality level
-  - `Medium`
-- - `dependency_manager_tool`
-  - Select between `poetry` and `uv`
-  - `poetry`
-- - `department_number`
-  - Statistics Norway only: Department/"seksjon" number responsible for maintaining the library
-  - `703`
+| Variable                  | Description                                                                                 | Example                          |
+| ------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------- |
+| `project_name`            | Project name on PyPI and GitHub repo name                                                   | `ssb-library`                    |
+| `package_name`            | Import name of the package                                                                  | `ssb_library`                    |
+| `friendly_name`           | Friendly project name                                                                       | `SSB Library`                    |
+| `copyright_owner`         | Copyright owner                                                                             | `Statistics Norway`              |
+| `copyright_year`          | The project copyright year                                                                  | `2023`                           |
+| `author`                  | Name of the contact person                                                                  | `Ola Nordmann`                   |
+| `email`                   | E-mail address of the contact person                                                        | `ola.nordmann@ssb.no`            |
+| `github_organization`     | GitHub organization or GitHub username of the author                                        | `statisticsnorway`               |
+| `version`                 | Initial project version                                                                     | `0.0.0`                          |
+| `license`                 | The project license                                                                         | `MIT`                            |
+| `development_status`      | Development status of the project                                                           | `Development Status :: 4 - Beta` |
+| `code_quality_level`      | Requirements for code quality level                                                         | `Medium`                         |
+| `dependency_manager_tool` | Select between `poetry` and `uv`                                                            | `poetry`                         |
+| `department_number`       | Statistics Norway only: Department/"seksjon" number responsible for maintaining the library | `703`                            |
 
-:::
+!!! note
 
-:::{note}
-The initial project version should be the latest release on [PyPI],
-or `0.0.0` for an unreleased package.
-See [The Release workflow](the-release-workflow) for details.
-:::
+    The initial project version should be the latest release on [PyPI],
+    or `0.0.0` for an unreleased package.
+    See [The Release workflow](#the-release-workflow) for details.
 
 Your choices are recorded in the file `.cookiecutter.json` in the generated project,
 together with the URL of this Cookiecutter template.
@@ -337,10 +286,10 @@ git branch --move --force main
 Create an empty repository on [GitHub],
 using the project name you chose when you generated the project.
 
-:::{note}
-Do not include a `README.md`, `LICENSE`, or `.gitignore`.
-These files are provided by the project template.
-:::
+!!! note
+
+    Do not include a `README.md`, `LICENSE`, or `.gitignore`.
+    These files are provided by the project template.
 
 Finally, upload your repository to GitHub.
 In the commands below, replace `<username>` by your GitHub username,
@@ -352,7 +301,7 @@ git push --set-upstream origin main
 ```
 
 Now may be a good time to set up Continuous Integration for your repository.
-Refer to the section [External services](external-services)
+Refer to the section [External services](#external-services)
 for detailed instructions.
 
 ## Project overview
@@ -363,161 +312,115 @@ This section provides an overview of all the files generated for your project.
 
 Let's start with the directory layout:
 
-:::{list-table} Directories
-:widths: auto
+**Directories**
 
-- - `src/<package>`
-  - Python package
-- - `tests`
-  - Test suite
-- - `docs`
-  - Documentation
-- - `.github/workflows`
-  - GitHub Actions workflows
-
-:::
+|                     |                          |
+| ------------------- | ------------------------ |
+| `src/<package>`     | Python package           |
+| `tests`             | Test suite               |
+| `docs`              | Documentation            |
+| `.github/workflows` | GitHub Actions workflows |
 
 The Python package is located in the `src/<package>` directory.
-For more details on these files, refer to the section [The initial package](the-initial-package).
+For more details on these files, refer to the section [The initial package](#the-initial-package).
 
-:::{list-table} Python package
-:widths: auto
+**Python package**
 
-- - `src/<project>/py.typed`
-  - Marker file for [PEP 561][pep 561]
-- - `src/<project>/__init__.py`
-  - Package initialization
-- - `src/<project>/__main__.py`
-  - Command-line interface
-- - `src/<project>/functions.py`
-  - Library functions example
-
-:::
+|                              |                                    |
+| ---------------------------- | ---------------------------------- |
+| `src/<project>/py.typed`     | Marker file for [PEP 561][pep 561] |
+| `src/<project>/__init__.py`  | Package initialization             |
+| `src/<project>/__main__.py`  | Command-line interface             |
+| `src/<project>/functions.py` | Library functions example          |
 
 The test suite is located in the `tests` directory.
-For more details on these files, refer to the section [The test suite](the-test-suite).
+For more details on these files, refer to the section [The test suite](#the-test-suite).
 
-:::{list-table} Test suite
-:widths: auto
+**Test suite**
 
-- - `tests/__init__.py`
-  - Test package initialization
-- - `tests/test_main.py`
-  - Test cases for `__main__`
-- - `tests/test_functions.py`
-  - Test cases for `functions.py`
-
-:::
+|                           |                               |
+| ------------------------- | ----------------------------- |
+| `tests/__init__.py`       | Test package initialization   |
+| `tests/test_main.py`      | Test cases for `__main__`     |
+| `tests/test_functions.py` | Test cases for `functions.py` |
 
 The project documentation is written in [Markdown].
 The documentation files in the top-level directory are rendered on [GitHub]:
 
-:::{list-table} Documentation files (top-level)
-:widths: auto
+**Documentation files (top-level)**
 
-- - `README.md`
-  - Project description for GitHub and PyPI
-- - `CONTRIBUTING.md`
-  - Contributor Guide
-- - `CODE_OF_CONDUCT.md`
-  - Code of Conduct
-- - `LICENSE`
-  - License
-
-:::
+|                      |                                         |
+| -------------------- | --------------------------------------- |
+| `README.md`          | Project description for GitHub and PyPI |
+| `CONTRIBUTING.md`    | Contributor Guide                       |
+| `CODE_OF_CONDUCT.md` | Code of Conduct                         |
+| `LICENSE`            | License                                 |
 
 The files in the `docs` directory are
-built using [Sphinx](documentation) and [MyST].
-The Sphinx documentation is hosted on [Read the Docs](read-the-docs-integration):
+built using [Zensical](#documentation)
+and hosted on [GitHub Pages](#github-pages-integration):
 
-:::{list-table} Documentation files (Sphinx)
-:widths: auto
+**Documentation files (Zensical)**
 
-- - `index.md`
-  - Main document
-- - `contributing.md`
-  - Contributor Guide (via include)
-- - `codeofconduct.md`
-  - Code of Conduct (via include)
-- - `license.md`
-  - License (via include)
-- - `reference.md`
-  - API reference
-- - `usage.md`
-  - Command-line reference
+|                          |                                                |
+| ------------------------ | ---------------------------------------------- |
+| `index.md`               | Main document (includes `README.md`)           |
+| `.nav.yml`               | Site navigation                                |
+| `tutorials/`             | Tutorials                                      |
+| `how-to/contributing.md` | Contributor Guide (includes `CONTRIBUTING.md`) |
+| `explanation/`           | Explanations                                   |
+| `reference/api/index.md` | API reference                                  |
+| `reference/glossary.md`  | Glossary                                       |
+| `adr/`                   | Architecture decision records                  |
+| `assets/extra.css`       | Site styling                                   |
 
-:::
+The `.github/workflows` directory contains the [GitHub Actions workflows](#github-actions-workflows):
 
-The `.github/workflows` directory contains the [GitHub Actions workflows](github-actions-workflows):
+**GitHub Actions workflows**
 
-:::{list-table} GitHub Actions workflows
-:widths: auto
-
-- - `release.yml`
-  - [The Release workflow](the-release-workflow)
-- - `tests.yml`
-  - [The Tests workflow](the-tests-workflow)
-- - `labeler.yml`
-  - [The Labeler workflow](the-labeler-workflow)
-
-:::
+|               |                                                           |
+| ------------- | --------------------------------------------------------- |
+| `release.yml` | [The Release workflow](#the-release-workflow)             |
+| `tests.yml`   | [The Tests workflow](#the-tests-workflow)                 |
+| `labeler.yml` | [The Labeler workflow](#the-labeler-workflow)             |
+| `docs.yml`    | [The Documentation workflow](#the-documentation-workflow) |
 
 The project contains many configuration files for developer tools.
 Most of these are located in the top-level directory.
 The table below lists these files,
 and links each file to a section with more details.
 
-:::{list-table} Configuration files
-:widths: auto
+**Configuration files**
 
-- - `.cookiecutter.json`
-  - [Project variables](creating-a-project)
-- - `.github/dependabot.yml`
-  - Configuration for [Dependabot](dependabot-integration)
-- - `.gitattributes`
-  - [Git attributes][.gitattributes]
-- - `.gitignore`
-  - [Git ignore file][.gitignore]
-- - `.github/release-drafter.yml`
-  - Configuration for [Release Drafter](the-release-workflow)
-- - `.github/labels.yml`
-  - Configuration for [GitHub Labeler](the-labeler-workflow)
-- - `.pre-commit-config.yaml`
-  - Configuration for [pre-commit](linting-with-pre-commit)
-- - `docs/conf.py`
-  - Configuration for [Sphinx](documentation)
-- - `noxfile.py`
-  - Configuration for [Nox](using-nox)
-- - `pyproject.toml`
-  - Configuration for [Poetry](using-poetry),
-    [Coverage.py](the-coverage-session),
-    [isort](the-isort-hook),
-    and [mypy](type-checking-with-mypy)
-- - `sonar-project.properties`
-  - Configuration for [SonarCloud]
+|                               |                                                                                                                                                 |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.cookiecutter.json`          | [Project variables](#creating-a-project)                                                                                                        |
+| `.github/dependabot.yml`      | Configuration for [Dependabot](#dependabot-integration)                                                                                         |
+| `.gitattributes`              | [Git attributes][.gitattributes]                                                                                                                |
+| `.gitignore`                  | [Git ignore file][.gitignore]                                                                                                                   |
+| `.github/release-drafter.yml` | Configuration for [Release Drafter](#the-release-workflow)                                                                                      |
+| `.github/labels.yml`          | Configuration for [GitHub Labeler](#the-labeler-workflow)                                                                                       |
+| `.pre-commit-config.yaml`     | Configuration for [pre-commit](#linting-with-pre-commit)                                                                                        |
+| `noxfile.py`                  | Configuration for [Nox](#using-nox)                                                                                                             |
+| `zensical.toml`               | Configuration for [Zensical](#documentation)                                                                                                    |
+| `pyproject.toml`              | Configuration for [Poetry](#using-poetry), [Coverage.py](#the-coverage-session), [isort](#the-isort-hook), and [mypy](#type-checking-with-mypy) |
+| `sonar-project.properties`    | Configuration for [SonarCloud]                                                                                                                  |
 
-:::
+The `pyproject.toml` file is described in more detail [below](#the-pyproject-toml-file).
 
-The `pyproject.toml` file is described in more detail [below](the-pyproject-toml-file).
-
-[Dependencies](managing-dependencies) are managed by [Poetry]
-and declared in the [pyproject.toml](the-pyproject-toml-file) file.
+[Dependencies](#managing-dependencies) are managed by [Poetry]
+and declared in the [pyproject.toml](#the-pyproject-toml-file) file.
 The table below lists some additional files with pinned dependencies.
 Follow the links for more details on these.
 
-:::{list-table} Dependency files
-:widths: auto
+**Dependency files**
 
-- - `poetry.lock`
-  - [Poetry lock file](the-lock-file)
-- - `.github/workflows/constraints.txt`
-  - Constraints file for [GitHub Actions workflows](workflow-constraints)
+|                                     |                                                                        |
+| ----------------------------------- | ---------------------------------------------------------------------- |
+| `poetry.lock`                       | [Poetry lock file](#the-lock-file)                                     |
+| `.github/workflows/constraints.txt` | Constraints file for [GitHub Actions workflows](#workflow-constraints) |
 
-:::
-
-(the-initial-package)=
-
-### The initial package
+### The initial package {#the-initial-package}
 
 You can find the initial Python package in your generated project
 under the `src` directory:
@@ -575,9 +478,7 @@ src
 
 <!-- prettier-ignore-end -->
 
-(the-test-suite)=
-
-### The test suite
+### The test suite {#the-test-suite}
 
 Tests are written using the [pytest] testing framework,
 the _de facto_ standard for testing in Python.
@@ -603,14 +504,12 @@ a helper class for invoking the program from within tests.
 The file `test_functions.py` contains tests for the `functions` module.
 
 For details on how to run the test suite,
-refer to the section [The tests session](the-tests-session).
+refer to the section [The tests session](#the-tests-session).
 
-(documentation)=
-
-### Documentation
+### Documentation {#documentation}
 
 The project documentation is written in [Markdown]
-and processed by the [Sphinx] documentation engine using the [MyST] extension.
+and processed by the [Zensical] static site generator.
 
 The top-level directory contains several stand-alone documentation files:
 
@@ -634,66 +533,61 @@ The top-level directory contains several stand-alone documentation files:
 
 : This file contains the text of your project's license.
 
-:::{note}
-The files above are also rendered on GitHub and PyPI.
-Keep them in plain Markdown, without [MyST] syntax extensions.
-:::
+!!! note
 
-The documentation files in the `docs` directory are built using [Sphinx] and [MyST]:
+    The files above are also rendered on GitHub and PyPI.
+    Keep them in plain Markdown, without Zensical-specific syntax extensions.
+
+The documentation files in the `docs` directory are built using [Zensical],
+and organised after the [Diátaxis] framework:
 
 `index.md`
 
 : This is the main documentation page.
   It includes the project description from `README.md`.
-  This file also defines the navigation menu,
-  with links to other documentation pages.
+
+`.nav.yml`
+
+: This file defines the navigation menu, using the [awesome-nav] syntax.
+  Pages added to the `tutorials`, `how-to`, and `explanation` directories
+  appear in the menu automatically.
   The *Changelog* menu entry
   links to the [GitHub Releases][github release] page of your project.
 
-`contributing.md`
+`how-to/contributing.md`
 
 : This file includes the Contributor Guide from `CONTRIBUTING.md`.
 
-`codeofconduct.md`
-
-: This file includes the Code of Conduct from `CODE_OF_CONDUCT.md`.
-
-`license.md`
-
-: This file includes the license from `LICENSE.md`.
-
-`reference.md`
+`reference/api/index.md`
 
 : The API reference for your project.
   It is generated from docstrings and type annotations in the source code,
-  using the [autodoc] and [napoleon] extensions.
+  using the [mkdocstrings] plugin with Google-style docstrings.
 
-`usage.md`
+`reference/glossary.md`
 
-: The command-line reference for your project.
-  It is generated by inspecting the [click] entry-point in your package,
-  using the [sphinx-click] extension.
+: A glossary of the terms used in your project.
 
-The `docs` directory contains two more files:
+`adr/`
 
-`conf.py`
+: Architecture decision records, with a template in `adr-template.md`.
 
-: This Python file contains the [Sphinx configuration].
+The top-level file `zensical.toml` contains the [Zensical configuration],
+such as the site name, theme, navigation features, and Markdown extensions.
+Other files are included into pages using the [snippets] syntax,
+for example `--8<-- "README.md"`.
 
 <!-- prettier-ignore-end -->
 
 The project documentation is built and hosted on
-[GitHub Pages],
-and uses the [furo] Sphinx theme.
+[GitHub Pages](#github-pages-integration).
 
 You can also build the documentation locally using Nox,
-see [The docs session](the-docs-session).
+see [The docs session](#the-docs-session).
 
 ## Packaging
 
-(the-pyproject-toml-file)=
-
-### The pyproject.toml file
+### The pyproject.toml file {#the-pyproject-toml-file}
 
 The configuration file for the Python package is located
 in the root directory of the project,
@@ -709,19 +603,14 @@ specified in [PEP 517][pep 517] and [518][pep 518]:
 - The `tool` table contains sub-tables
   where tools can store configuration under their [PyPI] name.
 
-:::{list-table} Tool configurations in pyproject.toml
-:widths: auto
+**Tool configurations in pyproject.toml**
 
-- - `tool.coverage`
-  - Configuration for [Coverage.py]
-- - `tool.isort`
-  - Configuration for [isort]
-- - `tool.mypy`
-  - Configuration for [mypy]
-- - `tool.poetry`
-  - Configuration for [Poetry]
-
-:::
+|                 |                                 |
+| --------------- | ------------------------------- |
+| `tool.coverage` | Configuration for [Coverage.py] |
+| `tool.isort`    | Configuration for [isort]       |
+| `tool.mypy`     | Configuration for [mypy]        |
+| `tool.poetry`   | Configuration for [Poetry]      |
 
 The `tool.poetry` table
 contains the metadata for your package,
@@ -730,20 +619,17 @@ as well as the list of dependencies for the package.
 Please refer to the [Poetry documentation][pyproject.toml]
 for a detailed description of each configuration key.
 
-(version-constraints)=
+### Version constraints {#version-constraints}
 
-### Version constraints
+!!! note "TL;DR"
 
-:::{admonition} TL;DR
-This project template omits upper bounds from all version constraints.
+    This project template omits upper bounds from all version constraints.
 
-You are encouraged to manually remove upper bounds
-for dependencies you add to your project using Poetry:
+    You are encouraged to manually remove upper bounds
+    for dependencies you add to your project using Poetry:
 
-1. Replace `^1.2.3` with `>=1.2.3` in `pyproject.toml`
-2. Run `poetry lock --no-update` to update `poetry.lock`
-
-:::
+    1. Replace `^1.2.3` with `>=1.2.3` in `pyproject.toml`
+    2. Run `poetry lock --no-update` to update `poetry.lock`
 
 [Version constraints][versions and constraints] express
 which versions of dependencies are compatible with your project.
@@ -751,23 +637,22 @@ In the case of core dependencies,
 they are also a part of distribution packages,
 and as such affect end-users of your package.
 
-:::{note}
-Dependencies are Python packages used by your project,
-and they come in two types:
+!!! note
 
-- _Core dependencies_ are required by users running your code,
-  and typically consist of third-party libraries imported by your package.
-  When your package is distributed,
-  the [package metadata] includes these dependencies,
-  allowing tools like [pip] to automatically install them alongside your package.
-- _Development dependencies_ are only required by developers working on your code.
-  Examples are applications used to run tests,
-  check code for style and correctness,
-  or to build documentation.
-  These dependencies are not a part of distribution packages,
-  because users do not require them to run your code.
+    Dependencies are Python packages used by your project,
+    and they come in two types:
 
-:::
+    - _Core dependencies_ are required by users running your code,
+      and typically consist of third-party libraries imported by your package.
+      When your package is distributed,
+      the [package metadata] includes these dependencies,
+      allowing tools like [pip] to automatically install them alongside your package.
+    - _Development dependencies_ are only required by developers working on your code.
+      Examples are applications used to run tests,
+      check code for style and correctness,
+      or to build documentation.
+      These dependencies are not a part of distribution packages,
+      because users do not require them to run your code.
 
 For every dependency added to your project,
 Poetry writes a version constraint to `pyproject.toml`.
@@ -810,23 +695,21 @@ The second point is ultimately due to the fact that
 every updated version constraint changes a hashsum in the `poetry.lock` file.
 This means that PRs updating version constraints will _always_ conflict with each other.
 
-:::{note}
-The problem with merge conflicts is greatly exacerbated by a [Dependabot issue][dependabot issue 4435]:
-Dependabot updates version constraints in `pyproject.toml`
-even when the version constraint already covered the new version.
-This can be avoided using a configuration setting
-where only the lock file is ever updated, not the version constraints.
-Omitting version caps makes the lockfile-only strategy a viable alternative.
-:::
+!!! note
+
+    The problem with merge conflicts is greatly exacerbated by a [Dependabot issue][dependabot issue 4435]:
+    Dependabot updates version constraints in `pyproject.toml`
+    even when the version constraint already covered the new version.
+    This can be avoided using a configuration setting
+    where only the lock file is ever updated, not the version constraints.
+    Omitting version caps makes the lockfile-only strategy a viable alternative.
 
 Poetry will still add `^1.2.3`-style version constraints whenever you add a dependency.
 You should edit the version constraint in `pyproject.toml`,
 replacing `^1.2.3` with `>=1.2.3` to remove the upper bound.
 Then update the lock file by invoking `poetry lock --no-update`.
 
-(the-lock-file)=
-
-### The lock file
+### The lock file {#the-lock-file}
 
 Poetry records the exact version of each direct and indirect dependency
 in its lock file, named `poetry.lock` and located in the root directory of the project.
@@ -852,57 +735,32 @@ a library for creating command-line interfaces.
 The template also comes with various development dependencies.
 See the table below for an overview of the dependencies of generated projects:
 
-:::{list-table} Dependencies
-:widths: auto
+**Dependencies**
 
-- - [black]
-  - The uncompromising code formatter.
-- - [click]
-  - Composable command line interface toolkit
-- - [coverage][coverage.py]
-  - Code coverage measurement for Python
-- - [furo]
-  - A clean customisable Sphinx documentation theme.
-- - [isort]
-  - A Python utility / library to sort Python imports.
-- - [mypy]
-  - Optional static typing for Python
-- - [pre-commit]
-  - A framework for managing and maintaining multi-language pre-commit hooks.
-- - [pre-commit-hooks]
-  - Some out-of-the-box hooks for pre-commit.
-- - [pydoclint]
-  - A utility for ensuring Google-style docstrings stay up to date with the source code.
-- - [pygments]
-  - Pygments is a syntax highlighting package written in Python.
-- - [pytest]
-  - pytest: simple powerful testing with Python
-- - [ruff]
-  - A fast python linter, replacing several other tools.
-- - [safety]
-  - Checks installed dependencies for known vulnerabilities.
-- - [sphinx]
-  - Python documentation generator
-- - [sphinx-autobuild]
-  - Rebuild Sphinx documentation on changes, with live-reload in the browser.
-- - [sphinx-click]
-  - Sphinx extension that automatically documents click applications
-- - [typeguard]
-  - Run-time type checker for Python
-- - [xdoctest]
-  - A rewrite of the builtin doctest module
+|                         |                                                                                      |
+| ----------------------- | ------------------------------------------------------------------------------------ |
+| [black]                 | The uncompromising code formatter.                                                   |
+| [click]                 | Composable command line interface toolkit                                            |
+| [coverage][coverage.py] | Code coverage measurement for Python                                                 |
+| [isort]                 | A Python utility / library to sort Python imports.                                   |
+| [mkdocstrings]          | Automatic API documentation from docstrings                                          |
+| [mypy]                  | Optional static typing for Python                                                    |
+| [pre-commit]            | A framework for managing and maintaining multi-language pre-commit hooks.            |
+| [pre-commit-hooks]      | Some out-of-the-box hooks for pre-commit.                                            |
+| [pydoclint]             | A utility for ensuring Google-style docstrings stay up to date with the source code. |
+| [pygments]              | Pygments is a syntax highlighting package written in Python.                         |
+| [pytest]                | pytest: simple powerful testing with Python                                          |
+| [ruff]                  | A fast python linter, replacing several other tools.                                 |
+| [safety]                | Checks installed dependencies for known vulnerabilities.                             |
+| [typeguard]             | Run-time type checker for Python                                                     |
+| [xdoctest]              | A rewrite of the builtin doctest module                                              |
+| [zensical]              | A modern static site generator for project documentation                             |
 
-:::
-
-(using-poetry)=
-
-## Using Poetry
+## Using Poetry {#using-poetry}
 
 [Poetry] manages packaging and dependencies for Python projects.
 
-(managing-dependencies)=
-
-### Managing dependencies
+### Managing dependencies {#managing-dependencies}
 
 Use the command [poetry show] to
 see the full list of direct and indirect dependencies of your package:
@@ -918,14 +776,14 @@ poetry add foobar         # for core dependencies
 poetry add -G dev foobar  # for development dependencies
 ```
 
-:::{important}
-It is recommended to remove the upper bound from the version constraint added by Poetry:
+!!! important
 
-1. Edit `pyproject.toml` to replace `^1.2.3` with `>=1.2.3` in the dependency entry
-2. Update `poetry.lock` using the command `poetry lock --no-update`
+    It is recommended to remove the upper bound from the version constraint added by Poetry:
 
-See [Version constraints](version-constraints) for more details.
-:::
+    1. Edit `pyproject.toml` to replace `^1.2.3` with `>=1.2.3` in the dependency entry
+    2. Update `poetry.lock` using the command `poetry lock --no-update`
+
+    See [Version constraints](#version-constraints) for more details.
 
 Use the command [poetry remove] to remove a dependency from your package:
 
@@ -939,11 +797,11 @@ Use the command [poetry update] to upgrade the dependency to a new release:
 poetry update foobar
 ```
 
-:::{note}
-Dependencies in the {{ SPT }} are managed by [Dependabot](dependabot-integration).
-When newer versions of dependencies become available,
-Dependabot updates the `poetry.lock` file and submits a pull request.
-:::
+!!! note
+
+    Dependencies in the *SSB PyPI Template* are managed by [Dependabot](#dependabot-integration).
+    When newer versions of dependencies become available,
+    Dependabot updates the `poetry.lock` file and submits a pull request.
 
 ### Installing the package for development
 
@@ -951,15 +809,15 @@ Poetry manages a virtual environment for your project,
 which contains your package, its core dependencies, and the development dependencies.
 All dependencies are kept at the versions specified by the lock file.
 
-:::{note}
-A [virtual environment] gives your project
-an isolated runtime environment,
-consisting of a specific Python version and
-an independent set of installed Python packages.
-This way, the dependencies of your current project
-do not interfere with the system-wide Python installation,
-or other projects you're working on.
-:::
+!!! note
+
+    A [virtual environment] gives your project
+    an isolated runtime environment,
+    consisting of a specific Python version and
+    an independent set of installed Python packages.
+    This way, the dependencies of your current project
+    do not interfere with the system-wide Python installation,
+    or other projects you're working on.
 
 You can install your package and its dependencies
 into Poetry's virtual environment
@@ -1042,17 +900,17 @@ poetry run pytest
 
 While it is handy to have developer tools available in the Poetry environment,
 it is usually recommended to run these using Nox,
-as described in the section [Using Nox](using-nox).
+as described in the section [Using Nox](#using-nox).
 
 ### Building and distributing the package
 
-:::{note}
-With the {{ SPT }},
-building and distributing your package
-is taken care of by [GitHub Actions].
-For more information,
-see the section [The Release workflow](the-release-workflow).
-:::
+!!! note
+
+    With the *SSB PyPI Template*,
+    building and distributing your package
+    is taken care of by [GitHub Actions].
+    For more information,
+    see the section [The Release workflow](#the-release-workflow).
 
 This section gives a short overview of
 how you can build and distribute your package
@@ -1107,9 +965,7 @@ If the other project is not managed by Poetry,
 use whatever package manager the other project uses.
 You can always install your project into a virtual environment with plain [pip].
 
-(using-nox)=
-
-## Using Nox
+## Using Nox {#using-nox}
 
 [Nox] automates testing in multiple Python environments.
 Like its older sibling [tox],
@@ -1139,14 +995,14 @@ nox
 ```
 
 This includes tests, linters, type checks, and more.
-For the full list, please refer to the table [below](table-of-nox-sessions).
+For the full list, please refer to the table [below](#table-of-nox-sessions).
 
 The list of sessions run by default can be configured
 by editing `nox.options.sessions` in `noxfile.py`.
-Currently the list only excludes the [docs session](the-docs-session)
+Currently the list only excludes the [docs session](#the-docs-session)
 (which spawns an HTTP server)
-and the [coverage session](the-coverage-session)
-(which is triggered by the [tests session](the-tests-session)).
+and the [coverage session](#the-coverage-session)
+(which is triggered by the [tests session](#the-tests-session)).
 
 You can also run a specific Nox session, using the `--session` option.
 For example, build the documentation like this:
@@ -1182,56 +1038,24 @@ nox --session=tests -- tests/test_main.py
 
 ### Overview of Nox sessions
 
-(table-of-nox-sessions)=
+<a id="table-of-nox-sessions"></a>
 
 The following table gives an overview of the available Nox sessions:
 
-:::{list-table} Nox sessions
-:header-rows: 1
-:widths: auto
+**Nox sessions**
 
-- - Session
-  - Description
-  - Python
-  - Default
-- - [coverage](the-coverage-session)
-  - Report coverage with [Coverage.py]
-  - `3.13`
-  - (✓)
-- - [docs](the-docs-session)
-  - Build and serve [Sphinx] documentation
-  - `3.13`
-  -
-- - [docs-build](the-docs-build-session)
-  - Build [Sphinx] documentation
-  - `3.13`
-  - ✓
-- - [mypy](the-mypy-session)
-  - Type-check with [mypy]
-  - `3.12` … `3.14`
-  - ✓
-- - [pre-commit](the-pre-commit-session)
-  - Lint with [pre-commit]
-  - `3.13`
-  - ✓
-- - [tests](the-tests-session)
-  - Run tests with [pytest]
-  - `3.12` … `3.14`
-  - ✓
-- - [typeguard](the-typeguard-session)
-  - Type-check with [Typeguard]
-  - `3.13`
-  - ✓
-- - [xdoctest](the-xdoctest-session)
-  - Run examples with [xdoctest]
-  - `3.12` … `3.14`
-  - ✓
+| Session                               | Description                              | Python          | Default |
+| ------------------------------------- | ---------------------------------------- | --------------- | ------- |
+| [coverage](#the-coverage-session)     | Report coverage with [Coverage.py]       | `3.13`          | (✓)     |
+| [docs](#the-docs-session)             | Build and serve [Zensical] documentation | `3.13`          |         |
+| [docs-build](#the-docs-build-session) | Build [Zensical] documentation           | `3.13`          | ✓       |
+| [mypy](#the-mypy-session)             | Type-check with [mypy]                   | `3.12` … `3.14` | ✓       |
+| [pre-commit](#the-pre-commit-session) | Lint with [pre-commit]                   | `3.13`          | ✓       |
+| [tests](#the-tests-session)           | Run tests with [pytest]                  | `3.12` … `3.14` | ✓       |
+| [typeguard](#the-typeguard-session)   | Type-check with [Typeguard]              | `3.13`          | ✓       |
+| [xdoctest](#the-xdoctest-session)     | Run examples with [xdoctest]             | `3.12` … `3.14` | ✓       |
 
-:::
-
-(the-docs-session)=
-
-### The docs session
+### The docs session {#the-docs-session}
 
 Build the documentation using the Nox session `docs`:
 
@@ -1239,39 +1063,36 @@ Build the documentation using the Nox session `docs`:
 nox --session=docs
 ```
 
-The docs session runs the command `sphinx-autobuild` to generate the HTML documentation from the Sphinx directory.
-This tool has several advantages over `sphinx-build` when you are editing the documentation files:
+The docs session runs the command `zensical serve`,
+which is convenient when you are editing the documentation files:
 
 - It rebuilds the documentation whenever a change is detected.
 - It spins up a web server with live reloading.
 - It opens the location of the web server in your browser.
 
-Use the `--` separator to pass additional options.
-For example, to treat warnings as errors and run in nit-picky mode:
+Use the `--` separator to pass additional options to `zensical serve`.
+For example, to serve on a different address without opening a browser:
 
 ```console
-nox --session=docs -- -W -n docs docs/_build
+nox --session=docs -- --dev-addr=localhost:8001
 ```
 
 This Nox session always runs with the current major release of Python.
 
-(the-docs-build-session)=
+### The docs-build session {#the-docs-build-session}
 
-### The docs-build session
-
-The `docs-build` session runs the command `sphinx-build` to generate the HTML documentation from the Sphinx directory.
+The `docs-build` session runs the command `zensical build --clean --strict`
+to generate the HTML documentation in the `.generated/docs` directory.
 
 This session is meant to be run as a part of automated checks.
 Use the interactive `docs` session instead while you're editing the documentation.
 
 This Nox session always runs with the current major release of Python.
 
-(the-mypy-session)=
-
-### The mypy session
+### The mypy session {#the-mypy-session}
 
 [mypy] is the pioneer and _de facto_ reference implementation of static type checking in Python.
-Learn more about it in the section [Type-checking with mypy](type-checking-with-mypy).
+Learn more about it in the section [Type-checking with mypy](#type-checking-with-mypy).
 
 Run mypy using Nox:
 
@@ -1294,12 +1115,10 @@ For example, the following command type-checks only the `__main__` module:
 nox --session=mypy -- src/<package>/__main__.py
 ```
 
-(the-pre-commit-session)=
-
-### The pre-commit session
+### The pre-commit session {#the-pre-commit-session}
 
 [pre-commit] is a multi-language linter framework and a Git hook manager.
-Learn more about it in the section [Linting with pre-commit](linting-with-pre-commit).
+Learn more about it in the section [Linting with pre-commit](#linting-with-pre-commit).
 
 Run pre-commit from Nox using the `pre-commit` session:
 
@@ -1317,13 +1136,11 @@ so they run automatically on every commit you make:
 nox --session=pre-commit -- install
 ```
 
-(the-safety-session)=
-
-### The safety session
+### The safety session {#the-safety-session}
 
 [Safety] checks the dependencies of your project for known security vulnerabilities,
 using a curated database of insecure Python packages.
-The {{ SPT }} uses the [poetry export] command
+The _SSB PyPI Template_ uses the [poetry export] command
 to convert Poetry's lock file to a [requirements file],
 for consumption by Safety.
 
@@ -1335,12 +1152,10 @@ nox --session=safety
 
 This session always runs with the current stable release of Python.
 
-(the-tests-session)=
-
-### The tests session
+### The tests session {#the-tests-session}
 
 Tests are written using the [pytest] testing framework.
-Learn more about it in the section [The test suite](the-test-suite).
+Learn more about it in the section [The test suite](#the-test-suite).
 
 Run the test suite using the Nox session `tests`:
 
@@ -1372,19 +1187,17 @@ The tests session also installs [pygments], a Python syntax highlighter.
 It is used by pytest to highlight code in tracebacks,
 improving the readability of test failures.
 
-(the-coverage-session)=
+### The coverage session {#the-coverage-session}
 
-### The coverage session
+!!! note
 
-:::{note}
-_Test coverage_ is a measure of the degree to which
-the source code of your program is executed
-while running its test suite.
-:::
+    _Test coverage_ is a measure of the degree to which
+    the source code of your program is executed
+    while running its test suite.
 
 The coverage session prints a detailed coverage report to the terminal,
 combining the coverage data collected
-during the [tests session](the-tests-session).
+during the [tests session](#the-tests-session).
 If the total coverage is below 100%,
 the coverage session fails.
 Code coverage is measured using [Coverage.py].
@@ -1417,12 +1230,10 @@ Coverage is measured for the package as well as [the test suite itself][batcheld
 During continuous integration,
 coverage data is uploaded to the [SonarCloud] reporting service.
 For details, see the sections about
-[SonarCloud](sonarcloud-integration) and
-[The Tests workflow](the-tests-workflow).
+[SonarCloud](#sonarcloud-integration) and
+[The Tests workflow](#the-tests-workflow).
 
-(the-typeguard-session)=
-
-### The typeguard session
+### The typeguard session {#the-typeguard-session}
 
 [Typeguard] is a runtime type checker and [pytest] plugin.
 It can type-check function calls during test runs via an [import hook].
@@ -1442,7 +1253,7 @@ nox --session=typeguard
 ```
 
 The typeguard session runs the test suite with runtime type-checking enabled.
-It is similar to the [tests session](the-tests-session),
+It is similar to the [tests session](#the-tests-session),
 with the difference that your package is instrumented by Typeguard.
 
 This session always runs with the current stable release of Python.
@@ -1454,16 +1265,14 @@ For example, the following command runs only tests for the `__main__` module:
 nox --session=typeguard -- tests/test_main.py
 ```
 
-:::{note}
-Typeguard generates a warning about missing type annotations for a Click object.
-This is due to the fact that `__main__.main` is wrapped by a decorator,
-and its type annotations only apply to the inner function,
-not the resulting object as seen by the test suite.
-:::
+!!! note
 
-(the-xdoctest-session)=
+    Typeguard generates a warning about missing type annotations for a Click object.
+    This is due to the fact that `__main__.main` is wrapped by a decorator,
+    and its type annotations only apply to the inner function,
+    not the resulting object as seen by the test suite.
 
-### The xdoctest session
+### The xdoctest session {#the-xdoctest-session}
 
 The [xdoctest] tool
 runs examples in your docstrings and
@@ -1496,9 +1305,7 @@ or run specific examples:
 nox --session=xdoctest -- list
 ```
 
-(linting-with-pre-commit)=
-
-## Linting with pre-commit
+## Linting with pre-commit {#linting-with-pre-commit}
 
 [pre-commit] is a multi-language linter framework and a Git hook manager.
 It allows you to
@@ -1524,7 +1331,7 @@ Run the pre-commit session explicitly like this:
 nox --session=pre-commit
 ```
 
-The session is described in more detail in the section [The pre-commit session](the-pre-commit-session).
+The session is described in more detail in the section [The pre-commit session](#the-pre-commit-session).
 
 ### Running pre-commit from git
 
@@ -1551,13 +1358,13 @@ nox --session=pre-commit -- autoupdate
 
 ### Python-language hooks
 
-:::{note}
-This section provides some background information about
-how this project template integrates pre-commit with Poetry and Nox.
-You can safely skip this section.
-:::
+!!! note
 
-Python-language hooks in the {{ SPT }} are not managed by pre-commit.
+    This section provides some background information about
+    how this project template integrates pre-commit with Poetry and Nox.
+    You can safely skip this section.
+
+Python-language hooks in the _SSB PyPI Template_ are not managed by pre-commit.
 Instead, they are tracked as development dependencies in Poetry,
 and installed into the Nox session alongside pre-commit itself.
 As development dependencies, they are also present in the Poetry environment.
@@ -1591,19 +1398,19 @@ by removing the `repo: local` section from the configuration file,
 and adding the official pre-commit hooks instead.
 Don't forget to remove the hooks from Poetry's dependencies and from the Nox session.
 
-:::{note}
-Python-language hooks in the {{ SPT }} are defined as [system hooks][pre-commit system hooks].
-System hooks don't have their environments managed by pre-commit;
-instead, pre-commit assumes that hook dependencies have already been installed
-and are available in its environment.
-The Nox session for pre-commit takes care of
-installing the Python hooks alongside pre-commit.
+!!! note
 
-Furthermore, the {{ SPT }} defines Python-language hooks as [repository-local hooks][pre-commit repository-local hooks].
-As such, hook definitions are not supplied by the hook repositories,
-but by the project itself.
-This makes it possible to override the hook language to `system`, as explained above.
-:::
+    Python-language hooks in the *SSB PyPI Template* are defined as [system hooks][pre-commit system hooks].
+    System hooks don't have their environments managed by pre-commit;
+    instead, pre-commit assumes that hook dependencies have already been installed
+    and are available in its environment.
+    The Nox session for pre-commit takes care of
+    installing the Python hooks alongside pre-commit.
+
+    Furthermore, the *SSB PyPI Template* defines Python-language hooks as [repository-local hooks][pre-commit repository-local hooks].
+    As such, hook definitions are not supplied by the hook repositories,
+    but by the project itself.
+    This makes it possible to override the hook language to `system`, as explained above.
 
 ### Adding an official pre-commit hook
 
@@ -1684,33 +1491,22 @@ For example, use `poetry run flake8 <file>` to lint a modified file with Flake8.
 
 ### Overview of pre-commit hooks
 
-The {{ SPT }} comes with a pre-commit configuration consisting of the following hooks:
+The _SSB PyPI Template_ comes with a pre-commit configuration consisting of the following hooks:
 
-:::{list-table} pre-commit hooks
-:widths: auto
+**pre-commit hooks**
 
-- - [black]
-  - Run the [Black] code formatter
-- - [ruff]
-  - Run the [Ruff] linter
-- - [isort]
-  - Rewrite source code to sort Python imports
-- - [prettier]
-  - Run the [Prettier] code formatter
-- - [check-added-large-files]
-  - Prevent giant files from being committed
-- - [check-toml]
-  - Validate [TOML] files
-- - [check-yaml]
-  - Validate [YAML] files
-- - [end-of-file-fixer]
-  - Ensure files are terminated by a single newline
-- - [trailing-whitespace]
-  - Ensure lines do not contain trailing whitespace
-- - [pydoclint]
-  - Ensure Google-style docstrings are up to date with the source code
-
-:::
+|                           |                                                                    |
+| ------------------------- | ------------------------------------------------------------------ |
+| [black]                   | Run the [Black] code formatter                                     |
+| [ruff]                    | Run the [Ruff] linter                                              |
+| [isort]                   | Rewrite source code to sort Python imports                         |
+| [prettier]                | Run the [Prettier] code formatter                                  |
+| [check-added-large-files] | Prevent giant files from being committed                           |
+| [check-toml]              | Validate [TOML] files                                              |
+| [check-yaml]              | Validate [YAML] files                                              |
+| [end-of-file-fixer]       | Ensure files are terminated by a single newline                    |
+| [trailing-whitespace]     | Ensure lines do not contain trailing whitespace                    |
+| [pydoclint]               | Ensure Google-style docstrings are up to date with the source code |
 
 ### The Black hook
 
@@ -1723,17 +1519,13 @@ Blackened code looks the same regardless of the project you're reading.
 [Prettier] is an opinionated code formatter for many languages,
 including YAML, Markdown, and JavaScript.
 Like Black, it has few options,
-and the {{ SPT }} uses none of them.
+and the _SSB PyPI Template_ uses none of them.
 
-(the-flake8-hook)=
-
-### The Ruff hook
+### The Ruff hook {#the-flake8-hook}
 
 [Ruff] is a fast linter framework for Python.
 
-(the-isort-hook)=
-
-### The isort hook
+### The isort hook {#the-isort-hook}
 
 [isort] reorders imports in your Python code.
 Imports are separated into three sections,
@@ -1744,7 +1536,7 @@ the other at the bottom for [relative imports].
 Within each section, `from` imports follow normal imports.
 Imports are then sorted alphabetically.
 
-The {{ SPT }} activates the [Black profile][isort black profile] for compatibility with the Black code formatter.
+The _SSB PyPI Template_ activates the [Black profile][isort black profile] for compatibility with the Black code formatter.
 Furthermore, the [force_single_line][isort force_single_line] setting is enabled.
 This splits imports onto separate lines to avoid merge conflicts.
 Finally, two blank lines are enforced after imports for consistency,
@@ -1765,48 +1557,46 @@ You should change this setting whenever you drop support for an old version of P
 The pre-commit configuration also includes several smaller hooks
 from the [pre-commit-hooks] repository.
 
-(type-checking-with-mypy)=
+## Type-checking with mypy {#type-checking-with-mypy}
 
-## Type-checking with mypy
+!!! note
 
-:::{note}
-[Type annotations], first introduced in Python 3.5,
-are a way to annotate functions and variables with types.
-With appropriate tooling,
-they can make your programs easier to understand, debug, and maintain.
+    [Type annotations], first introduced in Python 3.5,
+    are a way to annotate functions and variables with types.
+    With appropriate tooling,
+    they can make your programs easier to understand, debug, and maintain.
 
-_Type-checking_ refers to the practice of
-verifying the type correctness of a program,
-using type annotations and type inference.
-There are two kinds of type checkers:
+    _Type-checking_ refers to the practice of
+    verifying the type correctness of a program,
+    using type annotations and type inference.
+    There are two kinds of type checkers:
 
-- _Static type checkers_ verify the type correctness of your program
-  without executing it, using static analysis.
-- _Runtime type checkers_ find type errors by instrumenting your code to
-  type-check arguments and return values in function calls.
-  This is particularly useful during the execution of unit tests.
+    - _Static type checkers_ verify the type correctness of your program
+      without executing it, using static analysis.
+    - _Runtime type checkers_ find type errors by instrumenting your code to
+      type-check arguments and return values in function calls.
+      This is particularly useful during the execution of unit tests.
 
-There is also an increasing number of libraries
-that leverage type annotations at runtime.
-For example, you can use type annotations to generate serialization schemas
-or command-line parsers.
-:::
+    There is also an increasing number of libraries
+    that leverage type annotations at runtime.
+    For example, you can use type annotations to generate serialization schemas
+    or command-line parsers.
 
 [mypy] is the pioneer and _de facto_ reference implementation of static type checking in Python.
-Invoke mypy via Nox, as explained in the section [The mypy session](the-mypy-session).
+Invoke mypy via Nox, as explained in the section [The mypy session](#the-mypy-session).
 
 mypy is configured in the `pyproject.toml` file,
 using the `tool.mypy` table. For details about supported configuration
 options, see the [official reference][mypy configuration].
 
-The {{ SPT }} enables several configuration options which are off by default.
+The _SSB PyPI Template_ enables several configuration options which are off by default.
 The following options are enabled for strictness and enhanced output:
 
-- {option}`strict <mypy --strict>`
-- {option}`warn_unreachable <mypy --warn-unreachable>`
-- {option}`pretty <mypy --pretty>`
-- {option}`show_column_numbers <mypy --show-column-numbers>`
-- {option}`show_error_context <mypy --show-error-context>`
+- [`strict`](https://mypy.readthedocs.io/en/stable/command_line.html#cmdoption-mypy-strict)
+- [`warn_unreachable`](https://mypy.readthedocs.io/en/stable/command_line.html#cmdoption-mypy-warn-unreachable)
+- [`pretty`](https://mypy.readthedocs.io/en/stable/command_line.html#cmdoption-mypy-pretty)
+- [`show_column_numbers`](https://mypy.readthedocs.io/en/stable/command_line.html#cmdoption-mypy-show-column-numbers)
+- [`show_error_context`](https://mypy.readthedocs.io/en/stable/command_line.html#cmdoption-mypy-show-error-context)
 
 ## Checking dependencies with deptry
 
@@ -1814,9 +1604,7 @@ The following options are enabled for strictness and enhanced output:
 
 Usage: `poetry run deptry .` from the root directory.
 
-(external-services)=
-
-## External services
+## External services {#external-services}
 
 Your GitHub repository can be integrated with several external services
 for continuous integration and delivery.
@@ -1838,7 +1626,7 @@ Follow these steps to set up PyPI for your repository:
    add a secret named `PYPI_TOKEN` with the token you just copied.
 
 PyPI is integrated with your repository
-via the [Release workflow](the-release-workflow).
+via the [Release workflow](#the-release-workflow).
 
 ### TestPyPI
 
@@ -1854,17 +1642,15 @@ Follow these steps to set up TestPyPI for your repository:
    add a secret named `TEST_PYPI_TOKEN` with the token you just copied.
 
 TestPyPI is integrated with your repository
-via the [Release workflow](the-release-workflow).
+via the [Release workflow](#the-release-workflow).
 
-(sonarcloud-integration)=
-
-### SonarCloud
+### SonarCloud {#sonarcloud-integration}
 
 [SonarCloud] is a reporting service for code quality and code coverage.
 
 Follow these steps to set up SonarCloud for your repository:
 
-1. Sign up at [SonarClod] with your GitHub account.
+1. Sign up at [SonarCloud] with your GitHub account.
 2. If you don't have an organization in SonarCloud yet, create one.
    1. Click the plus-sign at upper right and select _Create new organization_.
    2. If you have a GitHub organization, import it. Otherwise, create one manually.
@@ -1883,11 +1669,9 @@ Follow these steps to set up SonarCloud for your repository:
 The configuration is included in the repository,
 in the file [sonar-project.properties][sonarcloud configuration].
 
-The [Tests workflow](the-tests-workflow) uploads the coverage data.
+The [Tests workflow](#the-tests-workflow) uploads the coverage data.
 
-(dependabot-integration)=
-
-### Dependabot
+### Dependabot {#dependabot-integration}
 
 [Dependabot] creates pull requests with automated dependency updates.
 
@@ -1897,72 +1681,34 @@ The configuration is included in the repository, in the file [.github/dependabot
 
 It manages the following dependencies:
 
-:::{list-table}
-:header-rows: 1
-:widths: auto
+| Type of dependency | Managed files                       | See also                                              |
+| ------------------ | ----------------------------------- | ----------------------------------------------------- |
+| Python             | `poetry.lock`                       | [Managing dependencies](#managing-dependencies)       |
+| Python             | `.github/workflows/constraints.txt` | [Constraints file](#workflow-constraints)             |
+| GitHub Action      | `.github/workflows/*.yml`           | [GitHub Actions workflows](#github-actions-workflows) |
 
-- - Type of dependency
-  - Managed files
-  - See also
-- - Python
-  - `poetry.lock`
-  - [Managing dependencies](managing-dependencies)
-- - Python
-  - `docs/requirements.txt`
-  - [Read the Docs](read-the-docs-integration)
-- - Python
-  - `.github/workflows/constraints.txt`
-  - [Constraints file](workflow-constraints)
-- - GitHub Action
-  - `.github/workflows/*.yml`
-  - [GitHub Actions workflows](github-actions-workflows)
+### GitHub Pages {#github-pages-integration}
 
-:::
+[GitHub Pages] hosts the project documentation.
+The [Documentation workflow](#the-documentation-workflow)
+builds the documentation and deploys it
+whenever you push to the default branch.
 
-(read-the-docs-integration)=
+Follow these steps to set up GitHub Pages for your repository:
 
-### Read the Docs
+1. Open the **Settings** tab of your repository on GitHub, and select **Pages**.
+2. Under **Build and deployment**, select **GitHub Actions** as the source.
 
-[Read the Docs] automates the building, versioning, and hosting of documentation.
-
-Follow these steps to set up Read the Docs for your repository:
-
-1. Sign up at [Read the Docs].
-2. [Prepare][readthedocs prepare-github] your reposity on GitHUb
-3. [Import the GitHub project][readthedocs import] to Read the Docs.
-
-Read the Docs automatically starts building your documentation,
-and will continue to do so when you push to the default branch or make a release.
 Your documentation now has a public URL like this:
 
-> _https://\<project>.readthedocs.io/_
+> _https://\<organization>.github.io/\<project>/_
 
-The configuration for Read the Docs is included in the repository,
-in the file [.readthedocs.yml].
-The {{ SPT }} configures Read the Docs
-to build and install the package with Poetry,
-using a so-called [PEP 517][pep 517]-build.
+The documentation dependencies are declared in the `doc` dependency group in `pyproject.toml`,
+and are managed together with the other development dependencies.
 
-Build dependencies for the documentation
-are installed using a [requirements file] located at `docs/requirements.txt`.
-Read the Docs currently does not support
-installing development dependencies using Poetry's lock file.
-For the sake of brevity and maintainability,
-only direct dependencies are included.
+## GitHub Actions workflows {#github-actions-workflows}
 
-:::{note}
-The requirements file is managed by [Dependabot](dependabot-integration).
-When newer versions of the build dependencies become available,
-Dependabot updates the requirements file and submits a pull request.
-When adding or removing Sphinx extensions using Poetry,
-don't forget to update the requirements file as well.
-:::
-
-(github-actions-workflows)=
-
-## GitHub Actions workflows
-
-The {{ SPT }} uses [GitHub Actions]
+The _SSB PyPI Template_ uses [GitHub Actions]
 to implement continuous integration and delivery.
 With GitHub Actions,
 you define so-called workflows
@@ -1978,77 +1724,50 @@ You can learn more about
 the workflow language and its supported keywords
 in the [official reference][github actions syntax].
 
-:::{note}
-Real-time logs for workflow runs are available
-from the _Actions_ tab in your GitHub repository.
-:::
+!!! note
+
+    Real-time logs for workflow runs are available
+    from the _Actions_ tab in your GitHub repository.
 
 ### Overview of workflows
 
-The {{ SPT }} defines the following workflows:
+The _SSB PyPI Template_ defines the following workflows:
 
-:::{list-table} GitHub Actions workflows
-:header-rows: 1
-:widths: auto
+**GitHub Actions workflows**
 
-- - Workflow
-  - File
-  - Description
-  - Trigger
-- - [Tests](the-tests-workflow)
-  - `tests.yml`
-  - Run the test suite with [Nox]
-  - Push, PR
-- - [Release](the-release-workflow)
-  - `release.yml`
-  - Upload the package to [PyPI]
-  - Push (default branch)
-- - [Labeler](the-labeler-workflow)
-  - `labeler.yml`
-  - Manage GitHub project labels
-  - Push (default branch)
-
-:::
+| Workflow                                     | File          | Description                                | Trigger               |
+| -------------------------------------------- | ------------- | ------------------------------------------ | --------------------- |
+| [Tests](#the-tests-workflow)                 | `tests.yml`   | Run the test suite with [Nox]              | Push, PR              |
+| [Release](#the-release-workflow)             | `release.yml` | Upload the package to [PyPI]               | Push (default branch) |
+| [Labeler](#the-labeler-workflow)             | `labeler.yml` | Manage GitHub project labels               | Push (default branch) |
+| [Documentation](#the-documentation-workflow) | `docs.yml`    | Deploy the documentation to [GitHub Pages] | Push (default branch) |
 
 ### Overview of GitHub Actions
 
 Workflows use the following GitHub Actions:
 
-:::{list-table} GitHub Actions
-:widths: auto
+**GitHub Actions**
 
-- - [actions/cache]
-  - Cache dependencies and build outputs
-- - [actions/checkout]
-  - Check out the Git repository
-- - [actions/download-artifact]
-  - Download artifacts from workflows
-- - [actions/setup-python]
-  - Set up workflows with a specific Python version
-- - [actions/upload-artifact]
-  - Upload artifacts from workflows
-- - [sonarsource/sonarcloud-github-action]
-  - Upload coverage to SonarCloud
-- - [crazy-max/ghaction-github-labeler]
-  - Manage labels on GitHub as code
-- - [pypa/gh-action-pypi-publish]
-  - Upload packages to PyPI and TestPyPI
-- - [release-drafter/release-drafter]
-  - Draft and publish GitHub Releases
-- - [salsify/action-detect-and-tag-new-version]
-  - Detect and tag new versions in a repository
+|                                             |                                                 |
+| ------------------------------------------- | ----------------------------------------------- |
+| [actions/cache]                             | Cache dependencies and build outputs            |
+| [actions/checkout]                          | Check out the Git repository                    |
+| [actions/download-artifact]                 | Download artifacts from workflows               |
+| [actions/setup-python]                      | Set up workflows with a specific Python version |
+| [actions/upload-artifact]                   | Upload artifacts from workflows                 |
+| [sonarsource/sonarcloud-github-action]      | Upload coverage to SonarCloud                   |
+| [crazy-max/ghaction-github-labeler]         | Manage labels on GitHub as code                 |
+| [pypa/gh-action-pypi-publish]               | Upload packages to PyPI and TestPyPI            |
+| [release-drafter/release-drafter]           | Draft and publish GitHub Releases               |
+| [salsify/action-detect-and-tag-new-version] | Detect and tag new versions in a repository     |
 
-:::
+!!! note
 
-:::{note}
-GitHub Actions used by the workflows are managed by [Dependabot](dependabot-integration).
-When newer versions of GitHub Actions become available,
-Dependabot updates the workflows that use them and submits a pull request.
-:::
+    GitHub Actions used by the workflows are managed by [Dependabot](#dependabot-integration).
+    When newer versions of GitHub Actions become available,
+    Dependabot updates the workflows that use them and submits a pull request.
 
-(workflow-constraints)=
-
-### Constraints file
+### Constraints file {#workflow-constraints}
 
 GitHub Actions workflows install the following tools:
 
@@ -2060,15 +1779,13 @@ GitHub Actions workflows install the following tools:
 These dependencies are pinned using a [constraints file]
 located in `.github/workflow/constraints.txt`.
 
-:::{note}
-The constraints file is managed by [Dependabot](dependabot-integration).
-When newer versions of the tools become available,
-Dependabot updates the constraints file and submits a pull request.
-:::
+!!! note
 
-(the-tests-workflow)=
+    The constraints file is managed by [Dependabot](#dependabot-integration).
+    When newer versions of the tools become available,
+    Dependabot updates the constraints file and submits a pull request.
 
-### The Tests workflow
+### The Tests workflow {#the-tests-workflow}
 
 The Tests workflow runs checks using Nox.
 It is triggered on every push to the repository,
@@ -2081,49 +1798,28 @@ Selected Nox sessions also run on Windows and macOS,
 and with older Python versions,
 as shown in the table below:
 
-:::{list-table} Jobs in the Tests workflow
-:widths: auto
+**Jobs in the Tests workflow**
 
-- - Nox session
-  - Platform
-  - Python versions
-- - [pre-commit](the-pre-commit-session)
-  - Ubuntu
-  - 3.10
-- - [mypy](the-mypy-session)
-  - Ubuntu
-  - 3.10, 3.11, 3.12
-- - [tests](the-tests-session)
-  - Ubuntu
-  - 3.10, 3.11, 3.12
-- - [tests](the-tests-session)
-  - Windows
-  - 3.12
-- - [tests](the-tests-session)
-  - macOS
-  - 3.12
-- - [coverage](the-coverage-session)
-  - Ubuntu
-  - 3.12
-- - [typeguard](the-typeguard-session)
-  - Ubuntu
-  - 3.10
-- - [xdoctest](the-xdoctest-session)
-  - Ubuntu
-  - 3.10
-- - [docs-build](the-docs-build-session)
-  - Ubuntu
-  - 3.10
-
-:::
+|                                       |          |                  |
+| ------------------------------------- | -------- | ---------------- |
+| Nox session                           | Platform | Python versions  |
+| [pre-commit](#the-pre-commit-session) | Ubuntu   | 3.10             |
+| [mypy](#the-mypy-session)             | Ubuntu   | 3.10, 3.11, 3.12 |
+| [tests](#the-tests-session)           | Ubuntu   | 3.10, 3.11, 3.12 |
+| [tests](#the-tests-session)           | Windows  | 3.12             |
+| [tests](#the-tests-session)           | macOS    | 3.12             |
+| [coverage](#the-coverage-session)     | Ubuntu   | 3.12             |
+| [typeguard](#the-typeguard-session)   | Ubuntu   | 3.10             |
+| [xdoctest](#the-xdoctest-session)     | Ubuntu   | 3.10             |
+| [docs-build](#the-docs-build-session) | Ubuntu   | 3.10             |
 
 The workflow uploads the generated documentation as a [workflow artifact][github actions artifacts].
 Building the documentation only serves the purpose of catching issues in pull requests.
-Builds on [Read the Docs] happen independently.
+The [Documentation workflow](#the-documentation-workflow) deploys the documentation independently.
 
 The workflow also uploads coverage data to [SonarCloud] after running tests.
 It generates a coverage report in [Cobertura] XML format,
-using the [coverage session](the-coverage-session).
+using the [coverage session](#the-coverage-session).
 The report is uploaded
 using the official [SonarSource GitHub Action][sonarsource/sonarcloud-github-action].
 
@@ -2138,9 +1834,7 @@ The Tests workflow uses the following GitHub Actions:
 
 The Tests workflow is defined in `.github/workflows/tests.yml`.
 
-(the-release-workflow)=
-
-### The Release workflow
+### The Release workflow {#the-release-workflow}
 
 The Release workflow publishes your package on [PyPI], the Python Package Index.
 The workflow also creates a version tag in the GitHub repository,
@@ -2157,15 +1851,12 @@ The Release workflow uses API tokens to access [PyPI] and [TestPyPI].
 You can generate these tokens from your account settings on these services.
 The tokens need to be stored as secrets in the repository settings on GitHub:
 
-:::{list-table} Secrets
-:widths: auto
+**Secrets**
 
-- - `PYPI_TOKEN`
-  - [PyPI] API token
-- - `TEST_PYPI_TOKEN`
-  - [TestPyPI] API token
-
-:::
+|                   |                      |
+| ----------------- | -------------------- |
+| `PYPI_TOKEN`      | [PyPI] API token     |
+| `TEST_PYPI_TOKEN` | [TestPyPI] API token |
 
 The Release workflow uses the following GitHub Actions:
 
@@ -2179,19 +1870,12 @@ Release notes are populated with the titles and authors of merged pull requests.
 You can group the pull requests into separate sections
 by applying labels to them, like this:
 
-```{eval-rst}
-.. include:: quickstart.md
-   :parser: myst_parser.sphinx_
-   :start-after: <!-- table-release-drafter-sections-begin -->
-   :end-before: <!-- table-release-drafter-sections-end -->
-```
+--8<-- "docs/quickstart.md:release-drafter-sections"
 
 The workflow is defined in `.github/workflows/release.yml`.
 The Release Drafter configuration is located in `.github/release-drafter.yml`.
 
-(the-labeler-workflow)=
-
-### The Labeler workflow
+### The Labeler workflow {#the-labeler-workflow}
 
 The Labeler workflow manages the labels used in GitHub issues
 and pull requests based on a description file `.github/labels.yaml`.
@@ -2217,17 +1901,28 @@ The Labeler workflow uses the following GitHub Actions:
 The workflow is defined in `.github/workflows/labeler.yml`.
 The GitHub Labeler configuration is located in `.github/labels.yml`.
 
-(tutorials)=
+### The Documentation workflow {#the-documentation-workflow}
 
-## Tutorials
+The Documentation workflow builds the documentation with [Zensical]
+and deploys it to [GitHub Pages](#github-pages-integration).
+The workflow is triggered on every push to the default branch,
+and can also be started manually from the Actions tab.
 
-First, make sure you have all the [requirements](installation) installed.
+The Documentation workflow uses the following GitHub Actions:
 
-(how-to-test-your-project)=
+- [actions/checkout] for checking out the Git repository
+- [actions/upload-pages-artifact] for uploading the generated site
+- [actions/deploy-pages] for deploying the site to GitHub Pages
 
-### How to test your project
+The workflow is defined in `.github/workflows/docs.yml`.
 
-Run the test suite using [Nox](using-Nox):
+## Tutorials {#tutorials}
+
+First, make sure you have all the [requirements](#installation) installed.
+
+### How to test your project {#how-to-test-your-project}
+
+Run the test suite using [Nox](#using-nox):
 
 ```console
 nox -r
@@ -2256,13 +1951,13 @@ poetry run <project>
 ### How to make code changes
 
 1. Run the tests,
-   [as explained above](how-to-test-your-project).<br>
+   [as explained above](#how-to-test-your-project).<br>
    All tests should pass.
 2. Add a failing test
-   [under the tests directory](the-test-suite).<br>
+   [under the tests directory](#the-test-suite).<br>
    Run the tests again to verify that your test fails.
 3. Make your changes to the package,
-   [under the src directory](the-initial-package).<br>
+   [under the src directory](#the-initial-package).<br>
    Run the tests to verify that all tests pass again.
 
 ### How to push code changes
@@ -2288,7 +1983,7 @@ git push --set-upstream origin my-topic-branch
 
 The push triggers the following automated steps:
 
-- [The test suite runs against your branch](the-tests-workflow).
+- [The test suite runs against your branch](#the-tests-workflow).
 
 ### How to open a pull request
 
@@ -2298,7 +1993,7 @@ Open a pull request for your branch on GitHub:
 2. Click **New pull request**.
 3. Enter the title for the pull request.
 4. Enter a description for the pull request.
-5. Apply a [label identifying the type of change](the-release-workflow)
+5. Apply a [label identifying the type of change](#the-release-workflow)
 6. Click **Create pull request**.
 
 Release notes are pre-filled with the titles of merged pull requests.
@@ -2315,10 +2010,10 @@ merge the pull request using the squash-merge strategy (recommended):
 
 This triggers the following automated steps:
 
-- [The test suite runs against the main branch](the-tests-workflow).
-- [The draft GitHub Release is updated](the-release-workflow).
-- [A pre-release of the package is uploaded to TestPyPI](the-release-workflow).
-- [Read the Docs] rebuilds the _latest_ version of the documentation.
+- [The test suite runs against the main branch](#the-tests-workflow).
+- [The draft GitHub Release is updated](#the-release-workflow).
+- [A pre-release of the package is uploaded to TestPyPI](#the-release-workflow).
+- [The documentation is deployed to GitHub Pages](#the-documentation-workflow).
 
 In your local repository,
 update the main branch:
@@ -2371,14 +2066,12 @@ go through the following checklist:
 - All pull requests for the release have been merged.
 
 Merging the pull request triggers the
-[Release workflow](the-release-workflow).
+[Release workflow](#the-release-workflow).
 This workflow performs the following automated steps:
 
 - Publish the package on PyPI.
 - Publish a GitHub Release.
 - Apply a Git tag to the repository.
-
-[Read the Docs] automatically builds a new stable version of the documentation.
 
 ## The Hypermodern Python blog
 
@@ -2397,7 +2090,6 @@ You can also read the articles on [this blog][hypermodern python blog].
 [.gitattributes]: https://git-scm.com/book/en/Customizing-Git-Git-Attributes
 [.github/dependabot.yml]: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
 [.gitignore]: https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository#_ignoring
-[.readthedocs.yml]: https://docs.readthedocs.io/en/stable/config-file/v2.html
 [2026.11.11]: https://github.com/cjolowicz/cookiecutter-hypermodern-python/releases/tag/2026.11.11
 [__main__]: https://docs.python.org/3/library/__main__.html
 [abstract syntax tree]: https://docs.python.org/3/library/ast.html
@@ -2406,7 +2098,6 @@ You can also read the articles on [this blog][hypermodern python blog].
 [actions/download-artifact]: https://github.com/actions/download-artifact
 [actions/setup-python]: https://github.com/actions/setup-python
 [actions/upload-artifact]: https://github.com/actions/upload-artifact
-[autodoc]: https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html
 [bandit codes]: https://bandit.readthedocs.io/en/latest/plugins/index.html#complete-test-plugin-listing
 [bandit]: https://github.com/PyCQA/bandit
 [batchelder include]: https://nedbatchelder.com/blog/202008/you_should_include_your_tests_in_coverage.html
@@ -2441,7 +2132,6 @@ You can also read the articles on [this blog][hypermodern python blog].
 [flake8-docstrings]: https://github.com/pycqa/flake8-docstrings
 [flake8-rst-docstrings]: https://github.com/peterjc/flake8-rst-docstrings
 [flake8]: http://flake8.pycqa.org
-[furo]: https://pradyunsg.me/furo/
 [future imports]: https://docs.python.org/3/library/__future__.html
 [gabor version]: https://bernat.tech/posts/version-numbers/
 [git hook]: https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks
@@ -2477,8 +2167,6 @@ You can also read the articles on [this blog][hypermodern python blog].
 [mit license]: https://opensource.org/license/mit/
 [mypy configuration]: https://mypy.readthedocs.io/en/stable/config_file.html
 [mypy]: https://mypy-lang.org/
-[myst]: https://myst-parser.readthedocs.io/
-[napoleon]: https://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html
 [nox-poetry]: https://nox-poetry.readthedocs.io/
 [nox]: https://nox.thea.codes/
 [package metadata]: https://packaging.python.org/en/latest/specifications/core-metadata/
@@ -2530,9 +2218,6 @@ You can also read the articles on [this blog][hypermodern python blog].
 [python publish]: https://python-poetry.org/docs/cli/#publish
 [python website]: https://www.python.org/
 [pyupgrade]: https://github.com/asottile/pyupgrade
-[read the docs]: https://readthedocs.org/
-[readthedocs import]: https://docs.readthedocs.io/en/stable/tutorial/index.html#importing-the-project-to-read-the-docs
-[readthedocs prepare-github]: https://docs.readthedocs.io/en/stable/tutorial/index.html#preparing-your-repository-on-github
 [relative imports]: https://docs.python.org/3/reference/import.html#package-relative-imports
 [release drafter]: https://github.com/release-drafter/release-drafter
 [release-drafter/release-drafter]: https://github.com/release-drafter/release-drafter
@@ -2547,10 +2232,6 @@ You can also read the articles on [this blog][hypermodern python blog].
 [sonarcloud]: https://www.sonarsource.com/products/sonarcloud/
 [sonarcloud configuration]: https://docs.sonarsource.com/sonarcloud/enriching/test-coverage/python-test-coverage/#add-the-coverage-analysis-parameter
 [sonarsource/sonarcloud-github-action]: https://github.com/SonarSource/sonarcloud-github-action
-[sphinx configuration]: https://www.sphinx-doc.org/en/master/usage/configuration.html
-[sphinx-autobuild]: https://github.com/executablebooks/sphinx-autobuild
-[sphinx-click]: https://sphinx-click.readthedocs.io/
-[sphinx]: http://www.sphinx-doc.org/
 [ssb pypi template]: https://github.com/statisticsnorway/ssb-pypitemplate
 [statistics norway]: https://www.ssb.no/
 [test fixture]: https://docs.pytest.org/en/latest/explanation/fixtures.html#about-fixtures
@@ -2568,3 +2249,12 @@ You can also read the articles on [this blog][hypermodern python blog].
 [wheel]: https://www.python.org/dev/peps/pep-0427/
 [xdoctest]: https://github.com/Erotemic/xdoctest
 [yaml]: https://yaml.org/
+[actions/deploy-pages]: https://github.com/actions/deploy-pages
+[actions/upload-pages-artifact]: https://github.com/actions/upload-pages-artifact
+[awesome-nav]: https://lukasgeiter.github.io/mkdocs-awesome-nav/
+[diátaxis]: https://diataxis.fr/
+[mkdocstrings]: https://mkdocstrings.github.io/
+[snippets]: https://facelessuser.github.io/pymdown-extensions/extensions/snippets/
+[zensical configuration]: https://zensical.org/docs/setup/basics/
+[zensical]: https://zensical.org/
+[github pages]: https://pages.github.com/

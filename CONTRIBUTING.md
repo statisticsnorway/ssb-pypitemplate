@@ -1,3 +1,5 @@
+<!-- --8<-- [start:contributing] -->
+
 # Contributor Guide
 
 Thank you for your interest in improving the Hypermodern Python Cookiecutter.
@@ -156,6 +158,6 @@ After publishing the release, the following automated steps are triggered:
 [source code]: https://github.com/statisticsnorway/ssb-pypitemplate
 [user guide]: https://cookiecutter-hypermodern-python.readthedocs.io/en/latest/guide.html#how-to-test-your-project
 
-<!-- github-only -->
+<!-- --8<-- [end:contributing] -->
 
 [code of conduct]: CODE_OF_CONDUCT.md

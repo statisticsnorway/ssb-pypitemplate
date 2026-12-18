@@ -1,0 +1,20 @@
+# lychee link checker configuration: https://lychee.cli.rs/guides/config/
+# Run against the built site: `nox -s docs-build linkcheck`.
+max_retries = 3
+accept = ["100..=103", "200..=299", "429"]
+include_mail = false
+exclude = [
+  "^https://github\\.com/pre-commit/pre-commit-hooks#",
+  "^https://github\\.com/pycqa/pep8-naming#",
+  "^https://github\\.com/PyCQA/mccabe#",
+  "^https://github\\.com/cjolowicz/cookiecutter-hypermodern-python/releases/tag/",
+  "^https://cookiecutter-hypermodern-python\\.readthedocs\\.io",
+  "^https://badgen\\.net/badge/status/alpha/d8624d",
+  "^https://opensource\\.org/license/mit/",
+  # Links into this site resolve only after deployment; local pages are checked as files.
+  "^https://statisticsnorway\\.github\\.io/ssb-pypitemplate/",
+  "^https://fonts\\.googleapis\\.com/",
+  "^https://fonts\\.gstatic\\.com/",
+]
+# The 404 page uses root-relative links that only resolve on the deployed site.
+exclude_path = ["\\.generated/docs/404\\.html"]

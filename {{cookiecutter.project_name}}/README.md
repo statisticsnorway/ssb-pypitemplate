@@ -23,6 +23,8 @@
 [pre-commit]: https://github.com/pre-commit/pre-commit
 [black]: https://github.com/psf/black
 [poetry]: https://python-poetry.org/
+[zensical]: https://zensical.org/
+[diátaxis]: https://diataxis.fr/
 
 ## Features
 
@@ -43,6 +45,38 @@ pip install {{cookiecutter.project_name}}
 ## Usage
 
 Please see the [Reference Guide] for details.
+
+## Documentation
+
+The [documentation] is built with [Zensical] and organised after the [Diátaxis] framework,
+which divides content into four kinds, each serving a different need:
+
+| Section           | Use it when you want to…                   | Folder              |
+| ----------------- | ------------------------------------------ | ------------------- |
+| **Tutorials**     | learn by following a guided lesson         | `docs/tutorials/`   |
+| **How-to guides** | solve a specific problem or task           | `docs/how-to/`      |
+| **Explanation**   | understand background, concepts and design | `docs/explanation/` |
+| **Reference**     | look up precise technical facts            | `docs/reference/`   |
+
+The [Reference Guide] is generated from the docstrings in the source code.
+
+Add a Markdown file to the matching folder under `docs/` and it appears in the navigation automatically.
+The navigation order is defined in `docs/.nav.yml`.
+This README is also the home page of the documentation site.
+
+To preview the documentation locally with live reloading:
+
+```console
+nox -s docs
+```
+
+### Architecture decisions
+
+Significant decisions are recorded as Architecture Decision Records (ADRs) in [`docs/adr/`][adr].
+Any ADRs appear in the site navigation once they exist.
+An ADR is written only when a choice is hard to reverse, would be surprising without context,
+and is the result of a real trade-off between genuine alternatives.
+To add one, copy the [ADR template] to `docs/adr/NNNN-short-slug.md`.
 
 ## Contributing
 
@@ -68,9 +102,8 @@ This project was generated from [Statistics Norway]'s [SSB PyPI Template].
 [ssb pypi template]: https://github.com/statisticsnorway/ssb-pypitemplate
 [file an issue]: https://github.com/{{cookiecutter.github_organization}}/{{cookiecutter.project_name}}/issues
 [pip]: https://pip.pypa.io/
-
-<!-- github-only -->
-
 [license]: https://github.com/{{cookiecutter.github_organization}}/{{cookiecutter.project_name}}/blob/main/LICENSE
 [contributor guide]: https://github.com/{{cookiecutter.github_organization}}/{{cookiecutter.project_name}}/blob/main/CONTRIBUTING.md
-[reference guide]: https://{{cookiecutter.github_organization}}.github.io/{{cookiecutter.project_name}}/reference.html
+[reference guide]: https://{{cookiecutter.github_organization}}.github.io/{{cookiecutter.project_name}}/reference/api/
+[adr]: https://github.com/{{cookiecutter.github_organization}}/{{cookiecutter.project_name}}/tree/main/docs/adr
+[adr template]: https://github.com/{{cookiecutter.github_organization}}/{{cookiecutter.project_name}}/blob/main/docs/adr/adr-template.md

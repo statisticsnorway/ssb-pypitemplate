@@ -47,12 +47,8 @@ lint = [
     "ruff>=0.14.5",
 ]
 doc = [
-    "furo>=2025.9.25",
-    "myst-parser>=4.0.1",
-    "sphinx>=8.2.3",
-    "sphinx-autobuild>=2025.8.25",
-    "sphinx-autodoc-typehints>=3.5.2",
-    "sphinx-click>=6.1.0",
+    "mkdocstrings-python>=2.0.11",
+    "zensical>=0.1.4,<0.2",  # pre-1.0: minor releases may contain breaking changes
 ]
 
 # Type hint stubs should be placed in the dev dependency group
@@ -136,7 +132,6 @@ extend-exclude = [
     "old",
     ".ipynb_checkpoints",
     "noxfile.py",
-    "docs/conf.py",
 ]
 
 # Ruff rules may be customized as desired: https://docs.astral.sh/ruff/rules/

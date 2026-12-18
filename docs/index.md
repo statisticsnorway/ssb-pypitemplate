@@ -1,26 +1,6 @@
 # SSB PyPI Template
 
-```{toctree}
----
-hidden: true
-maxdepth: 1
----
-
-Quickstart <quickstart>
-guide
-contributing
-Code of Conduct <codeofconduct>
-license
-Major changes <changes>
-Changelog <https://github.com/statisticsnorway/ssb-pypitemplate/releases>
-```
-
-```{include} ../README.md
----
-start-after: <!-- badges-begin -->
-end-before: <!-- badges-end -->
----
-```
+--8<-- "README.md:badges"
 
 [Cookiecutter] template for a Python package
 based on the [Hypermodern Python] article series,
@@ -44,12 +24,7 @@ cruft update
 
 ## Features
 
-```{include} ../README.md
----
-start-after: <!-- features-begin -->
-end-before: <!-- features-end -->
----
-```
+--8<-- "README.md:features"
 
 ## FAQ
 
