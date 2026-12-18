@@ -70,6 +70,14 @@ To preview the documentation locally with live reloading:
 nox -s docs
 ```
 
+### Architecture decisions
+
+Significant decisions are recorded as Architecture Decision Records (ADRs) in [`docs/adr/`][adr].
+Any ADRs appear in the site navigation once they exist.
+An ADR is written only when a choice is hard to reverse, would be surprising without context,
+and is the result of a real trade-off between genuine alternatives.
+To add one, copy the [ADR template] to `docs/adr/NNNN-short-slug.md`.
+
 ## Contributing
 
 Contributions are very welcome.
@@ -97,3 +105,5 @@ This project was generated from [Statistics Norway]'s [SSB PyPI Template].
 [license]: https://github.com/{{cookiecutter.github_organization}}/{{cookiecutter.project_name}}/blob/main/LICENSE
 [contributor guide]: https://github.com/{{cookiecutter.github_organization}}/{{cookiecutter.project_name}}/blob/main/CONTRIBUTING.md
 [reference guide]: https://{{cookiecutter.github_organization}}.github.io/{{cookiecutter.project_name}}/reference/api/
+[adr]: https://github.com/{{cookiecutter.github_organization}}/{{cookiecutter.project_name}}/tree/main/docs/adr
+[adr template]: https://github.com/{{cookiecutter.github_organization}}/{{cookiecutter.project_name}}/blob/main/docs/adr/adr-template.md
