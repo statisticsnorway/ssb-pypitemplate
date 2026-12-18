@@ -1,7 +1,3 @@
-```{include} ../CONTRIBUTING.md
----
-end-before: <!-- github-only -->
----
-```
+--8<-- "CONTRIBUTING.md:contributing"
 
-[code of conduct]: codeofconduct
+[code of conduct]: codeofconduct.md

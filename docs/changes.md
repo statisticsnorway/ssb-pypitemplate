@@ -15,15 +15,17 @@ to the hypermodern python cookiecutter are described on this page.
 - Replace flake8 and several other tools with [ruff] for linting.
 - Add library function example.
   _The original template only had a command line tool example._
-- Document generation works out of the box, even without `nox`.
-  _Use `make html` in the docs directory._
+- Replace Sphinx with [Zensical] for documentation, organised after the [Diátaxis] framework.
+  _Use `zensical serve` to preview the documentation, even without `nox`._
 - Fix warnings in GitHub Actions.
 
 [codecov]: https://about.codecov.io/
 [cookiecutter]: https://github.com/cookiecutter/cookiecutter
 [cruft]: https://cruft.github.io/cruft/
+[diátaxis]: https://diataxis.fr/
 [github pages]: https://docs.github.com/en/pages
 [hypermodern python cookiecutter]: https://github.com/cjolowicz/cookiecutter-hypermodern-python
 [read the docs]: https://readthedocs.org/
 [ruff]: https://docs.astral.sh/ruff/
 [sonarcloud]: https://www.sonarsource.com/products/sonarcloud/
+[zensical]: https://zensical.org/

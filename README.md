@@ -1,6 +1,6 @@
 # ssb-pypitemplate
 
-<!-- badges-begin -->
+<!-- --8<-- [start:badges] -->
 
 [![Status][status badge]][status badge]
 [![Python Version][python version badge]][github page]
@@ -36,7 +36,7 @@
 [ghpages page]: https://statisticsnorway.github.io/ssb-pypitemplate/
 [status badge]: https://badgen.net/badge/status/stable/4bc51d
 
-<!-- badges-end -->
+<!-- --8<-- [end:badges] -->
 
 <p align="center"><img alt="logo" src="docs/_static/ssb_logo.svg" width="50%" /></p>
 
@@ -54,8 +54,8 @@ in [Statistics Norway].
 [hypermodern python]: https://medium.com/@cjolowicz/hypermodern-python-d44485d9d769
 [cookiecutter-hypermodern-python]: https://github.com/cjolowicz/cookiecutter-hypermodern-python.git
 [statistics norway]: https://www.ssb.no/en
-[quickstart]: https://statisticsnorway.github.io/ssb-pypitemplate/quickstart.html
-[user guide]: https://statisticsnorway.github.io/ssb-pypitemplate/guide.html
+[quickstart]: https://statisticsnorway.github.io/ssb-pypitemplate/quickstart/
+[user guide]: https://statisticsnorway.github.io/ssb-pypitemplate/guide/
 
 ## Usage
 
@@ -70,7 +70,7 @@ for example, how you wish your project to be named. Further details and a comple
 project variables with explanation can be found in the [Creating a project] section of the
 user guide.
 
-[creating a project]: https://statisticsnorway.github.io/ssb-pypitemplate/guide.html#creating-a-project
+[creating a project]: https://statisticsnorway.github.io/ssb-pypitemplate/guide/#creating-a-project
 
 ### Update
 
@@ -84,13 +84,13 @@ cruft update
 
 ## Features
 
-<!-- features-begin -->
+<!-- --8<-- [start:features] -->
 
 - Packaging and dependency management with [Poetry]
 - Test automation with [Nox]
 - Linting with [pre-commit] and [ruff]
 - Continuous integration with [GitHub Actions]
-- Documentation with [Sphinx], [MyST], and [GitHub Pages] using the [furo] theme
+- Documentation with [Zensical] and [GitHub Pages], organised after the [Diátaxis] framework
 - Automated uploads to [PyPI] and [TestPyPI]
 - Automated release notes with [Release Drafter]
 - Automated dependency updates with [Dependabot]
@@ -105,26 +105,23 @@ cruft update
 - Automated Python syntax upgrades with [ruff]
 - Security audit with [ruff]
 - Check documentation examples with [xdoctest]
-- Generate API documentation with [autodoc] and [napoleon]
-- Generate command-line reference with [sphinx-click]
+- Generate API documentation with [mkdocstrings]
 - Manage project labels with [GitHub Labeler]
 
 The template supports Python 3.12, 3.13 and 3.14.
 
-[autodoc]: https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html
 [black]: https://github.com/psf/black
 [click]: https://click.palletsprojects.com/
 [coverage.py]: https://coverage.readthedocs.io/
 [cruft]: https://cruft.github.io/cruft/
 [dependabot]: https://github.com/dependabot/dependabot-core
-[furo]: https://pradyunsg.me/furo/
+[diátaxis]: https://diataxis.fr/
 [github actions]: https://github.com/features/actions
 [github labeler]: https://github.com/marketplace/actions/github-labeler
 [github pages]: https://pages.github.com/
 [isort]: https://pycqa.github.io/isort/
+[mkdocstrings]: https://mkdocstrings.github.io/
 [mypy]: https://mypy-lang.org/
-[myst]: https://myst-parser.readthedocs.io/
-[napoleon]: https://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html
 [nox]: https://nox.thea.codes/
 [poetry]: https://python-poetry.org/
 [pre-commit]: https://pre-commit.com/
@@ -134,10 +131,9 @@ The template supports Python 3.12, 3.13 and 3.14.
 [release drafter]: https://github.com/release-drafter/release-drafter
 [ruff]: https://beta.ruff.rs
 [sonarcloud]: https://www.sonarsource.com/products/sonarcloud/
-[sphinx]: http://www.sphinx-doc.org/
-[sphinx-click]: https://sphinx-click.readthedocs.io/
 [testpypi]: https://test.pypi.org/
 [typeguard]: https://github.com/agronholm/typeguard
 [xdoctest]: https://github.com/Erotemic/xdoctest
+[zensical]: https://zensical.org/
 
-<!-- features-end -->
+<!-- --8<-- [end:features] -->

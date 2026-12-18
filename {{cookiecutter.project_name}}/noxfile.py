@@ -292,7 +292,7 @@ def docs_build(session: Session) -> None:
     install_with_uv(session, only_groups=["doc"])
 {% endif %}
 
-    build_dir = Path("site")
+    build_dir = Path(".generated", "docs")
     if build_dir.exists():
         shutil.rmtree(build_dir)
 

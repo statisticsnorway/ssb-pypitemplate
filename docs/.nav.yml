@@ -1,0 +1,10 @@
+# Site navigation: https://lukasgeiter.github.io/mkdocs-awesome-nav/
+nav:
+  - Home: index.md
+  - Quickstart: quickstart.md
+  - guide.md
+  - contributing.md
+  - Code of Conduct: codeofconduct.md
+  - license.md
+  - Major changes: changes.md
+  - Changelog: https://github.com/statisticsnorway/ssb-pypitemplate/releases

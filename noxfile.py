@@ -1,11 +1,9 @@
 """Nox sessions."""
 from pathlib import Path
-import shutil
 
 import nox
 from nox.sessions import Session
 
-nox.options.sessions = ["docs"]
 owner, repository = "statisticsnorway", "ssb-pypitemplate"
 labels = "cookiecutter", "documentation"
 bump_paths = "README.md", "docs/guide.md", "docs/index.md", "docs/quickstart.md"
@@ -33,41 +31,34 @@ def publish_release(session: Session) -> None:
     session.run("python", "tools/publish-github-release.py", *args, external=True)
 
 
-nox.options.sessions = ["linkcheck"]
+nox.options.sessions = ["docs-build", "linkcheck"]
+site_dir = Path(".generated", "docs")
+
+
+@nox.session(name="docs-build")
+def docs_build(session: Session) -> None:
+    """Build the documentation."""
+    args = session.posargs or ["--clean", "--strict"]
+    session.install("-r", "docs/requirements.txt")
+    session.run("zensical", "build", *args)
 
 
 @nox.session
 def docs(session: Session) -> None:
-    """Build the documentation."""
-    args = session.posargs or ["-W", "-n", "docs", "docs/_build"]
-
-    if session.interactive and not session.posargs:
-        args = ["-a", "--watch=docs/_static", "--open-browser", *args]
-
-    builddir = Path("docs", "_build")
-    if builddir.exists():
-        shutil.rmtree(builddir)
-
+    """Build and serve the documentation with live reloading on file changes."""
+    args = session.posargs or ["--open"]
     session.install("-r", "docs/requirements.txt")
-
-    if session.interactive:
-        session.run("sphinx-autobuild", *args)
-    else:
-        session.run("sphinx-build", *args)
+    session.run("zensical", "serve", *args)
 
 
 @nox.session
 def linkcheck(session: Session) -> None:
-    """Build the documentation."""
-    args = session.posargs or ["-b", "linkcheck", "-W", "--keep-going", "docs", "docs/_build"]
-
-    builddir = Path("docs", "_build")
-    if builddir.exists():
-        shutil.rmtree(builddir)
-
+    """Check links in the built documentation with lychee."""
+    if not site_dir.exists():
+        session.error(f"{site_dir} does not exist; run the docs-build session first")
+    args = session.posargs or [str(site_dir)]
     session.install("-r", "docs/requirements.txt")
-
-    session.run("sphinx-build", *args)
+    session.run("lychee", "--config", "lychee.toml", *args)
 
 
 @nox.session(name="dependencies-table")

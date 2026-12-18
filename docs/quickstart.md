@@ -186,7 +186,7 @@ Release notes are populated with the titles and authors of merged pull requests.
 You can group the pull requests into separate sections
 by applying labels to them, like this:
 
-<!-- table-release-drafter-sections-begin -->
+<!-- --8<-- [start:release-drafter-sections] -->
 
 | Pull Request Label | Section in Release Notes     |
 | ------------------ | ---------------------------- |
@@ -202,10 +202,10 @@ by applying labels to them, like this:
 | `style`            | 💄 Style                     |
 | `dependencies`     | 📦 Dependencies              |
 
-<!-- table-release-drafter-sections-end -->
+<!-- --8<-- [end:release-drafter-sections] -->
 
 [cookiecutter]: https://github.com/cookiecutter/cookiecutter
-[creating a project]: https://statisticsnorway.github.io/ssb-pypitemplate/guide.html#creating-a-project
+[creating a project]: https://statisticsnorway.github.io/ssb-pypitemplate/guide/#creating-a-project
 [cruft]: https://cruft.github.io/cruft/
 [github]: https://github.com/
 [github pages]: https://docs.github.com/en/pages

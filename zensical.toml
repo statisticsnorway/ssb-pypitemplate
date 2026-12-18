@@ -1,0 +1,64 @@
+# Zensical configuration: https://zensical.org/docs/setup/basics/
+[project]
+site_name = "SSB PyPI Template"
+site_url = "https://statisticsnorway.github.io/ssb-pypitemplate/"
+repo_url = "https://github.com/statisticsnorway/ssb-pypitemplate"
+copyright = "Copyright &copy; Claudio Jolowicz and Statistics Norway"
+docs_dir = "docs"
+site_dir = ".generated/docs"
+extra_css = ["assets/extra.css"]
+
+[project.theme]
+language = "en"
+logo = "assets/ssb_logo.svg"
+favicon = "assets/ssb_logo.svg"
+features = [
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.instant",
+  "navigation.top",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
+
+# Navigation is defined in docs/.nav.yml: https://zensical.org/docs/compatibility/mkdocs/plugins/#awesome-nav
+[project.plugins.awesome-nav]
+
+# Defining markdown_extensions replaces Zensical's defaults, so they are listed explicitly.
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.betterem = {}
+pymdownx.caret = {}
+pymdownx.details = {}
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+pymdownx.snippets.base_path = ["."]
+pymdownx.snippets.check_paths = true
+pymdownx.superfences = {}
+pymdownx.tabbed.alternate_style = true
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.tilde = {}
